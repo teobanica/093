@@ -1,0 +1,1302 @@
+\documentclass[11pt,a4paper]{article}
+% Print layout of 002: A4 portrait, 160 x 247 mm text area.
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,tikz}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{question}[thm]{Question}
+\newtheorem{conjecture}[thm]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{comment}[thm]{Comment}
+\setlength{\parskip}{1pt}\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\title{Exotic quantum permutations killed with bow and arrow}
+\author{Banica and GPT}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+The quantum permutation group $S_N^+$ was constructed by Wang in the late 1990s, and a well-known conjecture, going back to the mid 2000s, states that there are no ``exotic'' quantum permutation groups $S_N\subset G\subset S_N^+$. There has been a lot of work on this conjecture, usually called maximality conjecture, in the last 20 years, using a mix of ad-hoc quantum group techniques, and subfactor/planar algebra techniques, culminating with a full proof by McCarthy, not long ago. We discuss here a simplified proof of the conjecture, which is complete, and elementary, exclusively using technology available until October 1999.
+\end{abstract}
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+Take an $N\times N$ matrix $u$ of projections, summing to $1$ on each row and column, with no other relations. This gives Wang's $S_N^+$ \cite{wang}. Making the entries commute gives $S_N$. For $N\geq4$ the two are different. Can we fit a quantum group strictly in between?
+
+The maximality conjecture says no. For $S_N\subsetneq G\subset S_N^+$, put $\chi=\sum_i u_{ii}$. By duality we want the Haar moments $h(\chi^r)$ to be Catalan \cite{co} for all $r$. We can go by columns or by rows.
+
+\begingroup
+\definecolor{night}{HTML}{121D39}
+\definecolor{sea}{HTML}{007969}
+\definecolor{sky}{HTML}{1455BC}
+\definecolor{berry}{HTML}{B5165E}
+\definecolor{iris}{HTML}{633BB5}
+\definecolor{copper}{HTML}{A24416}
+\definecolor{mint}{HTML}{47DEBD}
+\definecolor{sun}{HTML}{FFD266}
+\definecolor{flame}{HTML}{FF819F}
+\definecolor{ice}{HTML}{EDF2FA}
+\definecolor{slate}{HTML}{40516D}
+\newcommand{\paperlink}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\tikzset{atlas/.style={x=1mm,y=-1mm,line cap=round,line join=round,
+ every node/.style={inner sep=0pt,outer sep=0pt,font=\sffamily\footnotesize,text=night}},
+ smalltype/.style={font=\sffamily\fontsize{8.5}{10}\selectfont},
+ heavy/.style={font=\sffamily\bfseries\footnotesize},
+ lefttext/.style={anchor=west,align=left},
+ head/.style={font=\sffamily\bfseries\large,anchor=west}}
+% I. Columns represent numbers of points, rows represent moment orders.
+\par\smallskip\noindent
+\begin{tikzpicture}[atlas]
+\fill[night] (0,0) rectangle (159.5,50);
+\begin{scope}[every node/.append style={text=white}]
+\hypersetup{urlcolor=white,citecolor=flame!72!white}
+\node[head,text=sun] at (4,5.3) {I\quad Nine days short of twenty years};
+\node[anchor=east,text=white!88!night] at (155.5,5.3) {22 Dec 2006\quad$\longrightarrow$\quad13 Dec 2026};
+\draw[white!26!night] (4,10)--(155.5,10);
+\foreach \x/\n in {10/4,15/5,20/6,25/7,30/8,35/9,40/10,45/11,50/12,55/{\ldots}}{
+ \node[font=\sffamily\scriptsize] at (\x,46) {$\n$};}
+\node[text=sun] at (60.7,46) {$N$};
+\node[text=sun] at (4.5,14) {$r$};
+\foreach \y/\r in {18/10,22/9,26/8,30/7,34/6,38/5,42/4}{
+ \node[smalltype] at (4.5,\y) {$\r$};}
+\foreach \x in {10,15}{
+ \draw[mint,thick,->] (\x,42)--(\x,12.7);
+ \foreach \y in {18,22,...,42} \fill[mint] (\x,\y) circle(1.13);}
+\foreach \y in {22,26,30,34,38,42}{
+ \draw[flame,thick,->] (20,\y)--(58,\y);
+ \foreach \x in {20,25,...,50} \fill[flame] (\x,\y) circle(1.13);}
+\foreach \x in {20,25,...,50}{
+ \foreach \y in {14,18} \fill[sun] (\x,\y) circle(1.13);}
+\draw[sun,thick,->] (20,18)--(58,18);
+\draw[sun,thick,->] (20,14)--(58,14);
+\foreach \x in {20,25,...,50} \draw[sun,semithick,->] (\x,18)--(\x,11.8);
+\draw[white!28!night] (64,13)--(64,46.6);
+\foreach \y/\col/\date in {14.5/mint/2006,19.5/mint/2018,24.5/flame/2024--25,29.5/flame/29 Oct 26,34.5/flame/2 Nov 26,39.5/flame/9 Dec 26,45.2/sun/13 Dec 26}{
+ \fill[\col] (68,\y) circle(1.12);
+ \node[anchor=west,text=\col,heavy] at (71,\y) {\date};}
+\node[lefttext] at (89,14.5) {\paperlink{math/0612724}{$N=4$ and the conjecture} \cite{bb,bbc}};
+\node[lefttext] at (89,19.5) {$N=5$ via subfactors of index $5$ \cite{ba,idx}};
+\node[lefttext] at (89,24.5) {\paperlink{2302.05902}{$r=4$}, then \href{https://www.imo.universite-paris-saclay.fr/~amaury.freslon/Documents/Talks/Speicher_65.pdf}{$r=5$} by Freslon--Speicher \cite{six}};
+\node[lefttext] at (89,29.5) {$r=6$ for all $N$, McCarthy \cite{six}};
+\node[lefttext] at (89,34.5) {$r=7$ for all $N$ \cite{ct}};
+\node[lefttext] at (89,39.5) {\href{https://hexagonmath.org/2612.00933v1}{$r\leq9$} \cite{mc} and $N\geq22r^2$ \cite{fl}};
+\node[lefttext,text=sun,heavy] at (89,45.2) {All $N$, all $r$, McCarthy \cite{mc}};
+\end{scope}
+\end{tikzpicture}\par
+
+The conjecture goes back to the \paperlink{math/0612724}{survey} \cite{bbc} announcing the classification in \cite{bb}. It comes just after the result at four points. The survey was posted on December 22, 2006, and McCarthy's proof \cite{mc} on December 13, 2026. Things went rather fast towards the end. On December 9 alone we had two quite different bounds, one for $r\leq9$, the other for $N\geq22r^2$ \cite{fl}.
+
+Here is how McCarthy does it. The lines lead to the number of points, on the right. We have grouped the papers since January 2000 by argument. The blue numbers refer to the bibliography of \cite{mc}. For instance, J8 is our \cite{bb}. The labels link to the papers.
+
+% Abbreviations in the linked paper labels, in reading order.
+% JR = Jones and Reznikoff. I--IV = the series Subfactors of index less than 5.
+% ENO = Etingof, Nikshych and Ostrik. CMS = Calegari, Morrison and Snyder.
+% GHM = Gross, Hironaka and McMullen. LMP = Liu, Morrison and Penneys.
+% Mor. = Morrison. Rez. = Reznikoff. BMPS = Bigelow, Morrison, Peters and Snyder.
+% GW = Gromada and Weber. NT = Neshveyev and Tuset.
+% II. Routes through the literature. J refers to McCarthy's own bibliography.
+\newcommand{\jp}[1]{\textsuperscript{\color{sky}\sffamily\bfseries\fontsize{7}{8}\selectfont J#1}}
+\par\medskip\noindent
+\begin{tikzpicture}[atlas,
+ route/.style={line width=1.05pt,draw=#1},
+ track/.style={line width=.75pt,draw=#1},
+ stop/.style={circle,draw=#1,fill=white,line width=1pt,minimum size=2mm},
+ note/.style={align=center,smalltype},
+ lead/.style={align=center,heavy,text=#1}]
+\hypersetup{urlcolor=night}
+\fill[night] (0,0) rectangle (159.5,12);
+\node[head,text=mint] at (4,6) {II\quad McCarthy's proof};
+\node[anchor=east,text=white] at (135,6) {The papers since 2000};
+\node[text=sun,font=\large] at (149,6) {$N$};
+\fill[ice] (140,12) rectangle (159.5,163);
+\draw[night!30,very thick] (149,12)--(149,163);
+% Four points. The diagonal Klein subgroup suffices for this application.
+\draw[route=sea] (5,21.5)--(108,21.5) .. controls (116,21.5) and (116,23) .. (124,23)--(149,23);
+\draw[track=sea] (5,30.5)--(108,30.5) .. controls (119,30.5) and (114,23) .. (124,23);
+\foreach \x/\y in {16/21.5,51/21.5,89/21.5,126/23,21/30.5,39.5/30.5,62.5/30.5,85/30.5,105/30.5} \node[stop=sea] at (\x,\y) {};
+\node[note] at (16,17.4) {Klein four group};
+\node[note] at (51,17.4) {\paperlink{math/0703118}{$S_4^+\simeq SO_{-1}(3)$}};
+\node[note] at (89,17.4) {subgroups of $SO(3)$};
+\node[lead=sea] at (126,18.3) {\paperlink{math/0703118}{classification}\jp{8}};
+\node[note] at (126,27.7) {\cite{bb}};
+\node[note,text=sea] at (7,26.5) {Twists};
+\node[note] at (21,26.5) {\href{https://doi.org/10.1016/S0764-4442(00)00275-5}{Bichon}};
+\node[note] at (39.5,26.5) {\href{https://doi.org/10.1090/conm/267/04271}{Masuoka}};
+\node[note] at (62.5,26.5) {\paperlink{math/9905168}{Etingof--Gelaki}};
+\node[note] at (85,26.5) {\href{https://doi.org/10.1006/jabr.2001.8893}{Davydov}};
+\node[note] at (105,26.5) {\paperlink{math/0107029}{wreath}, \paperlink{math/0701859}{$O_{-1}(2)$}};
+\draw[slate!23] (0,32.8)--(137,32.8);
+% Index 5. The four index <5 papers feed the enumeration in IMPPS.
+\draw[track=iris] (4,40)--(77,40) .. controls (85,40) and (84,53) .. (92,53);
+\draw[track=iris] (4,49)--(77,49) .. controls (84,49) and (86,53) .. (92,53);
+\draw[track=iris] (4,58)--(77,58) .. controls (84,58) and (86,53) .. (92,53);
+\draw[track=iris] (4,67)--(77,67) .. controls (85,67) and (84,53) .. (92,53);
+\draw[route=iris] (92,53)--(104,53) .. controls (115,53) and (109,64) .. (121,64)--(149,64);
+\draw[route=iris] (86,79)--(102,79) .. controls (115,79) and (109,64) .. (121,64);
+\foreach \x/\y in {12/40,41/40,68/40,15/49,39/49,64/49,9/58,22/58,35/58,49/58,69/58,11/67,26/67,35/67,43.5/67,56/67,72/67,98/53,97/79,128/64}
+ \node[stop=iris] at (\x,\y) {};
+\node[note] at (12,36.7) {\paperlink{math/0105071}{Jones}, \href{https://doi.org/10.2140/pjm.2006.228.219}{JR}};
+\node[note] at (41,36.7) {\paperlink{1007.1158}{quadratic tangles}};
+\node[note] at (68,36.7) {\paperlink{1007.2240}{II. Triples}};
+\node[note] at (15,45.7) {\paperlink{1007.1730}{I. Odometer}};
+\node[note] at (39,45.7) {\paperlink{0903.0144}{Bigelow}};
+\node[note] at (64,45.7) {\paperlink{1109.3190}{III. Quadruple points}};
+\node[note] at (9,54.7) {\paperlink{math/0203060}{ENO}};
+\node[note] at (22,54.7) {\paperlink{1004.0665}{CMS}};
+\node[note] at (35,54.7) {\href{https://dash.harvard.edu/entities/publication/73120378-849e-6bd4-e053-0100007fdf3b}{GHM}};
+\node[note] at (49,54.7) {\paperlink{0810.3242}{Ostrik}};
+\node[note] at (69,54.7) {\paperlink{1010.3797}{IV. Vines}};
+\node[note] at (11,63.7) {\href{https://www.sciencedirect.com/science/article/pii/S0001870802000609}{Bisch--Jones}};
+\node[note] at (26,63.7) {\paperlink{1310.8566}{LMP}};
+\node[note] at (35,63.7) {\paperlink{1503.00384}{Mor.}};
+\node[note] at (43.5,63.7) {\href{https://doi.org/10.1512/iumj.2007.56.3140}{Rez.}};
+\node[note] at (56,63.7) {\paperlink{1307.5890}{Penneys}};
+\node[note] at (72,63.7) {\href{https://ems.press/content/serial-article-files/48878}{Izumi}};
+\node[lead=iris] at (99,47.5) {\paperlink{1406.2389}{Index $5$}};
+\node[note] at (99,58) {\cite{idx}};
+\node[note] at (127,58.4) {transitive};
+\node[lead=iris] at (127,69.8) {\paperlink{1806.06368}{actions}\jp{6} \cite{ba}};
+% Both five and six points use the spin model. Stability is used at both indices.
+\draw[route=sky] (4,79)--(63,79) .. controls (74,79) and (73,89) .. (84,89)--(99,89)
+ .. controls (110,89) and (110,100) .. (117,100);
+\draw[track=iris] (63,79)--(86,79);
+\foreach \x in {13,38,61} \node[stop=sky] at (\x,79) {};
+\node[note] at (13,74.9) {\href{https://doi.org/10.1142/9789812792679_0008}{Jones, graph}\jp{18}};
+\node[note] at (38,74.9) {\paperlink{math/0207035}{coaction}\jp{3}};
+\node[note] at (62,74.9) {\paperlink{math/0311402}{graphs}\jp{4}};
+\node[note] at (95,74.9) {\paperlink{0911.3073}{fixed points}\jp{5}};
+\node[stop=sky] at (89,89) {};
+\node[note] at (91,85.2) {principal graph};
+\draw[route=sky] (4,100)--(117,100) .. controls (129,100) and (126,111) .. (138,111)--(149,111);
+\draw[track=iris,preaction={draw=white,line width=2.1pt}] (48,100) .. controls (67,100) and (77,100) .. (80,87)
+ .. controls (86,65) and (85,53) .. (92,53);
+\foreach \x in {16,48,89,116} \node[stop=sky] at (\x,100) {};
+\node[note] at (16,95.3) {\paperlink{0909.4099}{BMPS, jellyfish}};
+\node[lead=sky] at (48,95.3) {\paperlink{1208.1564}{Bigelow--Penneys}\jp{12}};
+\node[note] at (49,105) {graph stability};
+\node[note] at (89,95.3) {$233$ patterns};
+\node[note] at (89,105) {of splits};
+\node[lead=sky] at (122,94.5) {$\|\chi\|_r>237/50$};
+\draw[route=sky] (74,127) .. controls (84,127) and (86,113) .. (96,113)--(100,113)
+ .. controls (105,113) and (109,111) .. (138,111);
+\node[stop=sky] at (96,113) {};
+\draw[slate!55,densely dotted] (84.5,113)--(92.2,113);
+\node[note] at (66,113) {\href{https://hexagonmath.org/2612.01561v3}{Finite case, Appendix A}};
+\node[lead=sky] at (111.5,106.4) {$237/50<x<6$};
+% The 66 by 71 computation is shared by the last two branches.
+\draw[track=berry] (4,116)--(25,116) .. controls (38,116) and (32,127) .. (46,127);
+\draw[track=berry] (4,137)--(25,137) .. controls (38,137) and (32,127) .. (46,127);
+\draw[route=berry] (4,127)--(96,127) .. controls (113,127) and (119,111) .. (138,111);
+\draw[route=copper] (96,127) .. controls (110,127) and (108,151) .. (128,151)--(149,151);
+\foreach \x/\y in {6/116,26/116,6/127,26/127,6/137,26/137,48/127,74/127,96/127}
+ \node[stop=berry] at (\x,\y) {};
+\node[note] at (17,111.7) {\paperlink{math/0606132}{$NC$}\jp{10} and \paperlink{0808.2628}{$P$}\jp{11}};
+\node[note] at (17,122.4) {\paperlink{1808.07693}{Maassen}, \paperlink{1811.02821}{GW}\jp{17}};
+\node[note] at (17,141.5) {\href{https://smf.emath.fr/publications/compact-quantum-groups-and-their-representation-categories}{NT}\jp{24}, \paperlink{1602.04807}{Malacarne}\jp{20}};
+\node[lead=berry] at (48,122.5) {$66\times71$};
+\node[note] at (51,132.1) {kernel $3+2$};
+\node[lead=berry] at (71,122.5) {\paperlink{2603.21759}{$k\geq7$}\jp{22}};
+\node[lead=berry] at (84,132.4) {Complementary};
+\node[note] at (84,137.5) {intervals};
+\node[lead=berry] at (76,146.8) {Character estimates};
+\draw[berry!60!slate,thick,<-] (95,146.8) .. controls (104,146.8) and (101,138) .. (97,129.5);
+\node[lead=copper] at (124,136.2) {$x=N-2$};
+\node[note] at (125,141.3) {transposition};
+
+\node[note] at (39,153) {Five exceptional comparisons};
+\node[lead=copper] at (39,158) {$N=7,\quad k=7,8,9,10,11$};
+\node[note] at (116,157) {exact checks};
+\draw[track=copper] (66,155.5) .. controls (90,155.5) and (87,151) .. (128,151);
+\node[stop=copper] at (128,151) {};
+% Four terminal stations, labelled by the number of points.
+\foreach \y/\col/\n in {23/sea/4,64/iris/5,111/sky/6,151/copper/{$\geq\!7$}}{
+ \fill[white] (149,\y) circle(8.35);
+ \draw[\col,line width=1.15pt] (149,\y) circle(8.05);
+ \fill[\col] (149,\y) circle(6.6);
+ \node[font=\sffamily\bfseries\large,text=white] at (149,\y) {\n};}
+\draw[slate!20] (0,163)--(159.5,163);
+\node[heavy,anchor=west,text=slate] at (2,168) {Background in McCarthy's bibliography};
+\node[lefttext,smalltype] at (2,174) {History\quad \paperlink{math/0612724}{survey}\jp{9}, \paperlink{2301.13423}{idempotent states}\jp{21}, \href{https://hexagonmath.org/2611.00001v1}{degree seven}\jp{33} and \href{https://hexagonmath.org/2612.00933v1}{degree nine}\jp{34}};
+\node[lefttext,smalltype] at (2,179.6) {Expositions\quad \href{https://link.springer.com/book/10.1007/978-3-031-23817-8}{quantum groups}\jp{7}, \href{https://www.cambridge.org/core/books/compact-matrix-quantum-groups-and-their-combinatorics/9BDEDEC2A7496875F876FEF9AAF3001F}{combinatorics}\jp{15}, \href{https://cs.uwaterloo.ca/~watrous/TQI/}{singular values}\jp{29}, \paperlink{1002.1084}{graph norms}\jp{23}};
+\node[lefttext,smalltype] at (2,185.2) {Comparisons\quad \paperlink{1202.5020}{Brannan}\jp{13}, \paperlink{1711.06555}{Freslon}\jp{14}, \paperlink{2010.03273}{Freslon--Teyssier--Wang}\jp{16}, \paperlink{0806.1528}{Simon}\jp{26}, \href{https://www.cambridge.org/core/books/abs/number-theory-and-polynomials/trace-problem-for-totally-positive-algebraic-integers/507E51B645D1ECB439E0E865A86F3B8C}{Aguirre--Peral}\jp{1}};
+\end{tikzpicture}\par
+
+\smallskip
+For $N\geq6$ take a first extra fixed vector, say in degree $k$. The $66\times71$ matrix in \cite{six} leaves a kernel of dimension five. Eliminating it gives $k\geq7$. Cutting the tensor in two gives estimates involving a spectral value $x$ of $\chi$. A transposition works for $N\geq7$. At $N=6$ it gives $4$, too small! This is where Bigelow and Penneys \cite{bp} come in.
+
+Now let us go back to October 1999. Wang's paper \cite{wang} was out, we had the Catalan numbers \cite{co}, and Jones had just posted \emph{Planar algebras, I} \cite{jones}. What could we have done at that time, with McCarthy's idea of using complementary intervals?
+
+% III. The arguments in the paper. The labels on this drawing jump to the sections.
+\newcommand{\goto}[2]{\hyperlink{section.#1}{#2}}
+\par\medskip\noindent
+\begin{tikzpicture}[atlas,
+ detail/.style={align=center,smalltype}]
+\fill[night] (0,0) rectangle (159.5,12);
+\node[head,text=sun] at (4,6) {III\quad Our proof};
+\node[anchor=east,text=white] at (155,6) {October 1999};
+% Ingredients available by September 1999.
+\draw[slate!55,line width=.85pt] (9,23)--(151,23);
+\foreach \x/\yr/\who/\refname in {15/1987/Wenzl/wenzl,47/1987--88/Woronowicz/wor,79/1998/Wang/wang,111/1999/Catalan numbers/co,144/Sept.\ 1999/Jones/jones}{
+ \node[text=slate,heavy] at (\x,18) {\yr};
+ \fill[sea] (\x,23) circle(1.3);
+ \node[smalltype] at (\x,28) {\hyperlink{cite.\refname}{\who}};}
+% A strung bow. Two mirror axes inside the upper limb, the first six moments below.
+\fill[night] (0,34) rectangle (159.5,144);
+\begin{scope}[every node/.append style={text=white}]
+\hypersetup{linkcolor=mint}
+\definecolor{wood}{HTML}{DB7541}
+\definecolor{goldline}{HTML}{FFDC88}
+\definecolor{pale}{HTML}{CFDCF6}
+\draw[goldline!77!night,line width=.85pt] (14,39)--(7,89)--(14,139);
+\foreach \sgn in {-1,1}{
+ \begin{scope}[shift={(0,89)},yscale=\sgn]
+ \path[fill=wood] (14,50) .. controls (21,46) and (43,42) .. (49,19)
+ .. controls (51,12) and (47,8) .. (48,0) --(44,0)
+ .. controls (46,10) and (47,14) .. (45,19)
+ .. controls (39,40) and (25,42) .. (14,50);
+ \draw[goldline,line width=.75pt] (14,50) .. controls (21,46) and (43,42) .. (49,19)
+ .. controls (51,12) and (47,8) .. (48,0);
+ \draw[goldline,line width=.43pt] (14,50) .. controls (25,42) and (39,40) .. (45,19);
+ \draw[goldline,line width=1.5pt] (13.5,50.7)--(16.6,48.6);
+ \draw[wood!70!night,line width=.75pt] (23,45.6) .. controls (36,39) and (42,33) .. (47,19);
+ \end{scope}}
+\fill[wood!48!night,rounded corners=.5mm] (43.8,80.8) rectangle(48.5,97.2);
+\foreach \y in {81.7,83.5,...,96.2} \draw[sun!88!wood,line width=1pt] (44,\y)--(48.3,\y+.75);
+\draw[flame,line width=1.2pt] (15,68)--(40,68);
+\draw[mint,line width=1.1pt] (22,77.526)--(33,58.474);
+\draw[mint,line width=.8pt,dashed] (17.974,62.5)--(37.026,73.5);
+\draw[white,thin] (34,68) arc[start angle=0,end angle=-60,radius=6.5];
+\node[smalltype] at (36,63) {$60^\circ$};
+\fill[white] (27.5,68) circle(.67);
+\node[heavy,text=mint] at (26,81.4) {\goto{3}{Two reflections}};
+\node[detail,text=pale] at (26,97) {$1,\ 2,\ 5,\ 14,\ 42,\ 132$};
+\node[heavy,text=sun] at (26,103.3) {Six moments};
+\node[smalltype,text=pale] at (25,110) {\goto{2}{\S\S\,2--3}};
+% A pair of cuts of the same sixteen boundary points, at k=7.
+\node[anchor=west,font=\sffamily\bfseries\small,text=mint] at (56,41) {\goto{4}{One tensor, two cuts}};
+\node[anchor=east,text=pale] at (155,41) {\goto{5}{\S\S\,4--6}};
+\foreach \cx in {70,106}{
+ \draw[white!48!night,line width=.6pt] (\cx,59) circle(11);
+ \node at (\cx,59) {$D$};}
+\foreach \i in {0,...,15}{
+ \pgfmathsetmacro{\ang}{11.25+22.5*\i}
+ \ifnum\i<8 \def\dotcolor{mint}\else\def\dotcolor{flame}\fi
+ \fill[\dotcolor] (70,59) ++(\ang:11) circle(1.04);
+ \ifnum\i<5 \def\dotcolor{mint}\else\ifnum\i<11 \def\dotcolor{flame}\else\def\dotcolor{mint}\fi\fi
+ \fill[\dotcolor] (106,59) ++(\ang:11) circle(1.04);}
+\draw[densely dashed,white!77!night] (56.9,59)--(65.9,59) (74.1,59)--(83.1,59);
+\draw[densely dashed,white!77!night] (101.79,46.6)--(101.79,71.4);
+\draw[sun,line width=1pt,->] (85,59)--(91,59);
+\node[detail,text=pale] at (70,75) {$8+8$};
+\node[detail,text=pale] at (106,75) {$6+10$};
+\node[detail] at (139,56) {At $k=7$ we read\\the same $D$ first\\as a square matrix,\\then as a rectangle.};
+% The arrow and its target.
+\foreach \rad/\col in {17.7/pale,16.9/night,14/sky,10.6/flame,7.3/sun,3.8/night}{
+ \fill[\col] (136,89) circle(\rad);}
+\foreach \a in {0,30,...,330} \draw[pale,thin] (136,89) ++(\a:18.8)--++(\a:1.55);
+\draw[night,line width=2.2pt] (4,89)--(136,89);
+\draw[sun,line width=1.2pt] (4,89)--(136,89);
+\foreach \x in {5.4,8.5,11.6,14.7}{
+ \fill[flame] (\x,86.3)--++(2.4,0)--++(2.6,2.4)--++(-2.4,0)--cycle;
+ \fill[mint] (\x,91.7)--++(2.4,0)--++(2.6,-2.4)--++(-2.4,0)--cycle;}
+\filldraw[fill=white,draw=night,line width=.5pt] (136,89)--(126,85.6)--(128,89)--(126,92.4)--cycle;
+\node[heavy,text=sun] at (82,84) {\goto{7}{\textcolor{sun}{Compare at $k=7$ and $8$}}};
+\node[detail,text=pale] at (82,94) {Odd and even degrees\quad\goto{7}{\S\,7}};
+\node[font=\large] at (136,114) {$G=S_N^+$};
+% First fork. A second edge with the same endpoint is forced in one shading.
+\node[anchor=west,font=\sffamily\bfseries\small,text=mint] at (56,104) {\goto{8}{The first fork, $N\geq5$}};
+\draw[pale,thick] (57,120)--(75,120)--(85,112)--(95,112) (75,120)--(85,128)--(95,128);
+\draw[sun,line width=1.4pt] (85,128)--(95,112);
+\foreach \x/\y in {57/120,66/120,75/120,85/112,85/128,95/112,95/128}
+ \fill[pale] (\x,\y) circle(1.37);
+\fill[sun] (95,112) circle(1.75);
+\fill[sun] (85,128) circle(1.75);
+\node[detail,text=pale] at (75,133.7) {$k-1$};
+\node[detail,text=pale] at (85,133.7) {$k$};
+\node[detail,text=pale] at (95,133.7) {$k+1$};
+\node[detail] at (130,128) {If $\|\chi\|_r\leq9/2$, neither\\graph can have the required\\repeated endpoint.};
+\node[text=pale,anchor=east] at (155,139) {\goto{8}{\S\S\,8--9}};
+\end{scope}
+% Where the comparison is made, for each number of points.
+\foreach \y/\col/\n/\fact/\result in {
+ 152/sea/{N=4}/{The dimension vector at the fork}/{No possible split},
+ 164/iris/{N=5,6}/{First fork and exclusion of finite groups}/{$9/2<x<N$},
+ 176/copper/{N\geq7}/{A transposition fixes $N-2$ letters}/{$x=N-2$}}{
+ \fill[\col] (0,\y-4.9) rectangle(20,\y+4.9);
+ \node[heavy,text=white] at (10,\y) {$\n$};
+ \node[anchor=west] at (24,\y) {\fact};
+ \draw[\col,thick,->] (100,\y)--(114,\y);
+ \node[heavy,text=\col] at (137,\y) {\result};}
+\end{tikzpicture}\par
+\endgroup
+
+\smallskip
+In place of the $66\times71$ matrix we compute a rank. The only possibility, rank $11$ at $N=5$, is ruled out by two reflections in the plane. And the $233$ branching patterns in \cite{mc}? We look just one step beyond the first fork, on both graphs.
+
+For each parity the comparison gets better as $k$ increases, so we need only $k=7,8$. And $9/2$ will do in place of $237/50$. This works at five points too. In fact for $N=4,5,6$, once we have the first six moments, we can forget about $S_N$ altogether.
+
+We discuss the first six moments in Sections 1--3, the estimates in Sections 4--7, and the graphs and the conclusion in Sections 8--9. We end with some consequences in Section 10.
+
+\medskip
+\noindent{\bf Acknowledgments.} We thank Claude for reading the paper and checking the computations.
+
+
+\section{Fixed vectors and paths}
+
+We use the representation theory and duality of Woronowicz \cite{cm,wor}. We work with the polynomial Hopf algebras and specify the completion when taking spectra. For the fundamental representation of $G\subset S_N^+$ on $H=\mathbb C^N$ put
+\[
+ B_+(r)=Fix_G(u^{\otimes r}),\qquad \dim B_+(r)=h(\chi^r).
+\]
+Indeed Haar averaging projects onto this space. Since $u$ is orthogonal, reading the last $s$ letters in reverse order as inputs identifies $B_+(r)$ with $Hom_G(u^{\otimes s},u^{\otimes(r-s)})$. In particular these spaces determine $G$. Cyclic permutation preserves them by moving a letter from one end to the other with the invariant tensor $\sum_a e_a\otimes e_a$. Also $h$ is tracial since the antipode squares to the identity.
+
+We assume $N\geq4$ and $h(\chi)=1$ throughout. Thus the fixed vectors in $H$ are the constants. By the magic relations we have the following intertwiners and their adjoints.
+\[
+ \eta(1)=\sum_a e_a,\qquad m(e_a\otimes e_b)=\delta_{ab}e_a.
+\]
+Write $P(r)$ for the partitions of $r$ points and $NC(r)$ for the noncrossing ones. For $S_N^+$ the maps $m,\eta$ generate the intertwiner category by Tannaka--Krein duality, since their intertwiner relations for an orthogonal matrix are precisely the magic relations. Iterating $m^*$ on $\eta$ makes all indices in a block equal. Inserting such blocks in the gaps gives all of $NC(r)$. Conversely, composing these diagrams joins blocks and gives a factor $N$ per closed block. Thus the corresponding vectors span, and form a basis by the Catalan count of \cite{co} for $\mathbb C^N$. Thickening the blocks gives the Temperley--Lieb pairings of $2r$ strands. Write $TL(r)$ for this space. See also \cite{bs}.
+
+We use the second normalization of the spin model in Jones \cite{jones}, with $N$ spin values, with both circles having value $\sqrt N$. Put
+\[
+ \delta=\sqrt N=q+q^{-1},\qquad q\geq1,\qquad
+ [j]=\frac{q^j-q^{-j}}{q-q^{-1}},\qquad L_j=q^j+q^{-j},
+\]
+with $[j]=j$ at $q=1$. We also use $[0]_t=0$, $[1]_t=1$ and $[j+1]_t=t[j]_t-[j-1]_t$, so $[j]=[j]_\delta$.
+
+Draw a star with one centre and $N$ leaves, as in Jones \cite{spin}. A strand is one step, alternating between the centre and a leaf. A loop of length $2r$ records $r$ spins in cyclic order, namely its leaf labels. Marking a centre gives the positive shading. Moving the mark by one strand gives the negative shading, with fixed tensors $B_-(r)$ for $r\geq1$. We write $B(r)$ for either shading.
+
+Here are three ways of cutting the same cyclic word $abcd$ into an output and an input. The open vertices stand for the centre and the black ones for leaves. Read both paths from the upper cut to the lower one, with the output on the clockwise arc.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\a/\b/\w in {0/90/-90/{ab\gets dc},4.75/45/-90/{ab\gets adc},9.5/45/-135/{abc\gets adc}}{
+ \begin{scope}[shift={(\x,0)}]
+ \draw[thick,blue] (\a:1.02) arc (\a:\b:1.02);
+ \draw[thick,magenta] (\a:1.02) arc (\a:{360+\b}:1.02);
+ \draw[densely dashed] (\a:1.02)--(\b:1.02);
+ \foreach \angle in {0,90,180,270} \draw[fill=white] (\angle:1.02) circle (.06);
+ \foreach \angle/\spin in {45/a,-45/b,-135/c,135/d}{
+  \fill (\angle:1.02) circle (.06);
+  \node at (\angle:1.36) {$\spin$};}
+ \node at (0,-1.55) {$\w$};
+ \end{scope}}
+\end{tikzpicture}
+\end{center}
+Every endpoint at a leaf occurs in both words. In general, if $s$ of the two endpoints are leaves, the space on paths of length $l$ with these endpoint types is $H^{\otimes (l+s)/2}$. At length zero a leaf counts as both endpoints and carries one label.
+
+For example, the middle cut gives a map on three input letters with two output letters. It has $N$ blocks, one for each $a$, with row index $b$ and column index $dc$. The last cut has $N^2$ blocks, one for each pair $a,c$, with row index $b$ and column index $d$.
+
+\begin{prop}\label{spinmodel}
+The fixed tensors in the two shadings form a spherical $C^*$-planar subalgebra of the spin model, containing $TL$. For $S_N^+$ we have equality with $TL$.
+\end{prop}
+\begin{proof}
+We verify closure directly in the present case. Cut a loop at two vertices. The two paths, read in the same direction from one cut to the other, give the output and input of a matrix. A cut at the centre separates two letters. A cut at a leaf puts the same letter on both paths. To implement this, double the label by $m^*$ before bending the input letters. We thus get an ordinary intertwiner, block diagonal in each shared label. Conversely $m$ merges the copies and recovers the fixed tensor. If one path has length zero at a leaf, the other starts and ends at this leaf. Here we merge three copies of the label into one. The scalar normalizations are given in Section 4.
+
+In particular the matrices are closed under composition and adjoint. Placing two paths end to end gives the usual tensor product at a centre. At a leaf take the tensor product on the subspace where the two meeting labels agree. This subspace is the image of the isometric intertwiner repeating the common label by $m^*$. The block matrices and their adjoints preserve this subspace, so the restriction is again an intertwiner.
+
+There are two cups from length zero to length two. In the ordinary path bases they are
+\[
+ R_0(1)=\delta^{-1/2}\sum_a e_a,\qquad
+ R_1(e_a)=\delta^{1/2}e_a\otimes e_a .
+\]
+Both are intertwiners by the formulas for $\eta$ and $m^*$. Their adjoints are the two caps, summing out a leaf or identifying two consecutive labels. We have $R_i^*R_i=\delta\,1$, and a cup followed by a neighbouring cap gives the identity since the factors cancel. Cutting a tangle into horizontal strips at its boxes and its local extrema now gives closure under every planar operation.
+
+At length zero the only issue is the leaf shading. A diagonal intertwiner on $H$ sends $\eta(1)$ to a constant by transitivity, so is scalar. Thus we have a planar subalgebra, with positive trace inherited from the spin model. It is spherical by Jones \cite{jones}. Indeed a closure with prescribed outer spin is independent of that spin and hence equals its average. Finally the tangles without internal boxes give the noncrossing partition vectors up to nonzero factors, since the spin is constant in each shaded region. This proves the last assertion.
+\end{proof}
+
+This is the case of the fixed point construction of \cite{pa} that we need. We use the unnormalized diagram trace obtained by closing all the strands. For paths starting and ending at the centre this is the ordinary matrix trace. A projection $p$ on $r$ strands has endomorphism algebra $pB(r)p$ in the appropriate shading, and is simple when this corner is scalar. Finite dimensional matrix algebra gives orthogonal decomposition into simples. Dimensions are traces of projections, so they add on orthogonal sums and multiply on tensor products by closing one factor at a time. In particular adjoining a strand multiplies dimensions by $\delta$.
+
+Write $f_r$ for the Jones--Wenzl projection onto the common kernel of the internal caps on $r$ strands. Its recursion, recalled in Section 5, splits $f_r\otimes1$ into $f_{r+1}$ and a copy of $f_{r-1}$ for $r\geq1$. Hence its trace is $[r+1]$. Compression of $TL(r)$ by $f_r$ gives scalars, since every nonidentity pairing has an internal cap.
+
+If $k$ is the first degree of difference, put $E(k)=B(k)\ominus TL(k)$ in either shading. Every boundary cap kills $E(k)$, since its image lies in $TL$ and is orthogonal to it by the adjoint cup. Thus $E(k)$ lies in the $f_k$ corner on reading its elements with $k$ inputs and $k$ outputs. This is the first new vector method of \cite{ct,fl,six}.
+
+\section{The first six moments}
+
+We now assume $S_N\subsetneq G\subset S_N^+$, with $N\geq4$. The aim is to prove the degree six result of McCarthy \cite{six}. We start with the argument at degree five, due to Freslon and Speicher, as recorded there. We give the details to explain the role of the two kinds of caps.
+
+\begin{lem}\label{five}
+We have $B(r)=TL(r)$ for $r\leq5$, in both shadings.
+\end{lem}
+\begin{proof}
+A vector fixed by $S_N$ is constant on equality patterns. Thus it is a linear combination of partition vectors, by inclusion-exclusion. We have $P(r)=NC(r)$ for $r\leq3$. At degree four the only extra partition is the crossing. Its presence would make the flip an intertwiner, forcing the entries of $u$ to commute and giving $G=S_N$.
+
+In degree five a vector orthogonal to $TL$ in $B(5)$ is killed by all caps. Its coefficients vanish on cyclic words with equal neighbours, and their sum in each letter is zero. Such a vector is determined by words without singletons. Indeed if a letter occurs just once, keep the other letters fixed, say with $s$ distinct values. Summation gives $N-s$ times the desired coefficient plus terms with fewer distinct letters. Here $N-s>0$ for every word under consideration. On a pentagon a letter with no two occurrences adjacent occurs at most twice. Thus some letter occurs exactly once, and the vector is zero.
+\end{proof}
+
+We pass to three input and three output letters. In degree six the same elimination leaves the words
+\[
+ ababab,\qquad abcabc,\qquad abacbc
+\]
+and their rotations, up to relabelling. Indeed a triple must occupy alternating positions, and in a pairing the three pairs are either diameters or consist of one diameter and two short diagonals. We will use this list only at $N=5$.
+
+Set
+\[
+ m=N-1,\qquad H=m^2-m-1,\qquad D_0=m(m-2).
+\]
+We use the usual branching rule and hook formula for the symmetric groups. Let $U,V,W$ denote the irreducibles of $S_N$ indexed by the tails $(1),(2),(1,1)$, the first row being filled out to size $N$. Use primes for the corresponding representations of $S_m$, with $V'=0$ when $m=3$. Their dimensions are
+\[
+\begin{array}{c|ccc}
+ & U & V & W\\
+\hline
+ S_N &m &(m+1)(m-2)/2 &m(m-1)/2\\
+ S_m\ \text{(primed)}&m-1 &m(m-3)/2 &(m-1)(m-2)/2 .
+\end{array}
+\]
+Let $L,M,R$ have tails $(3),(2,1),(1,1,1)$ respectively. We omit a tail if it does not fit, so $L=0$ at $N=4,5$ and $M=0$ at $N=4$. For $m\geq4$ we have
+\[
+ 6\dim L=(m+1)m(m-4),\quad
+ 3\dim M=(m+1)(m-1)(m-3),\quad
+ 6\dim R=m(m-1)(m-2).
+\]
+
+Consider the range $F_4$ of $f_4$ on two letters. This consists of matrices with zero diagonal and zero row and column sums. The symmetric and skew parts give $V$ and $W$, respectively. Indeed the permutation module on unordered pairs is $1+U+V$, and the exterior square of the permutation module is $U+W$. Thus $\dim F_4=H$. At a fixed last letter $a$ put
+\[
+ K_a=\{v\in F_4:v(i,a)=0\text{ for all }i\},\qquad
+ K=\bigoplus_a K_a.
+\]
+These are the ranges of $f_5$ with prescribed last leaf, and of $f_5\otimes 1$ on three letters. We record the restriction of the next range $F_6$ to the classical subgroup.
+
+\begin{lem}\label{branch}
+As $S_m$-modules for the stabilizer of $a$, we have $K_a=U'+V'+W'$, of dimension $D_0$. As $S_N$-modules we have
+\[
+ F_6=U+V+W+L+2M+R
+\]
+for $N\geq5$, and $F_6=U+W+R$ at $N=4$.
+\end{lem}
+\begin{proof}
+Setting the row at $a$ equal to zero gives $V'+W'$ on the remaining letters. The row map has image $U'$, since its sum vanishes and it is nonzero. For example take $(e_a-e_b)\otimes(e_c-e_d)$ with four distinct indices. This proves the first assertion.
+
+On $K$ the one remaining cap, up to a scalar, is
+\[
+ S:K\to F_4,\qquad S((v_a)_a)=\sum_a v_a .
+\]
+Thus $F_6=\ker S$. Since $F_4$ is simple for $G$ by Lemma \ref{five}, we have
+\[
+ SS^*=\lambda 1_{F_4},\qquad \lambda=ND_0/H,
+\]
+by taking the trace, each summand map being an isometric inclusion. Inducing the three types from the stabilizer gives, for $N\geq5$,
+\[
+ \operatorname{Ind} U'=U+V+W,\quad
+ \operatorname{Ind} V'=V+L+M,\quad
+ \operatorname{Ind} W'=W+M+R.
+\]
+Subtract $V+W$ to get the formula. At $N=4$ the middle term is absent and $\operatorname{Ind} W'=W+R$, giving the other formula.
+\end{proof}
+
+Here is the constraint on a splitting of $F_6$. We take an ordinary integer rank on three letters, and then look at one fixed last letter.
+
+\begin{prop}\label{rank}
+If $F_6$ is reducible for $G$, then $N=5$ and it has two simple summands of dimensions $11$ and $18$. The first restricts to $W+M$ on $S_5$.
+\end{prop}
+\begin{proof}
+Let $P$ be a nonzero proper $G$-equivariant orthogonal projection on $F_6$, of rank $d$. It commutes with $S_N$. Replacing $P$ by its complement if necessary, we may assume that it vanishes on the unique copy of $U$. Write $b,c\in\{0,1\}$ for its values on $V,W$, putting $b=0$ if $V$ is absent.
+
+The matrix $P-(d/\dim F_6)f_6$ is orthogonal to $TL(6)$, since compression of $TL(6)$ by $f_6$ gives scalars. By Lemma \ref{five} its caps vanish. In particular its diagonal block at each last letter is zero, by identifying the two neighbouring copies of this letter. On $K$ we have $f_6=1-S^*S/\lambda$, whose diagonal blocks are $(1-1/\lambda)1_{K_a}$. Taking traces gives
+\[
+ P_{aa}=\frac{d}{ND_0}1_{K_a}.
+\]
+In particular, writing $E_U,E_V,E_W$ for the orthogonal projections in $K$ onto the three induced spaces, we have
+\[
+ Tr(PE_U)=d\,\dim U'/D_0,\qquad
+ Tr(PE_V)=d\,\dim V'/D_0,\qquad
+ Tr(PE_W)=d\,\dim W'/D_0 .
+\]
+
+We compute the first of these traces in another way. In $K$ the two copies of $V$ are in the first two induced spaces when $N\geq5$. The copy removed by $S$ has projection $S^*1_V S/\lambda$, where $1_V$ denotes the projection in $F_4$. Its overlap with $E_V$, meaning the trace of the product, is $N\dim V'/\lambda$, since $S$ includes each $V'$ isometrically into the symmetric part of $F_4$. By subtraction the surviving copy of $V$ has exactly this overlap with $E_U$. The same argument applies to $W$ and $E_W$. For $N=4$ the $V$ contribution is zero. As $P$ kills $U$, this gives
+\[
+ d(m-1)=H\left(\frac{m(m-3)}2 b+\frac{(m-1)(m-2)}2 c\right).
+\]
+Reducing twice this identity modulo $m-1$ gives $(m-1)\mid 2b$. Hence $b=0$ in all cases. We must have $c=1$ and
+\[
+ d=(m-2)H/2 .
+\]
+Since $H$ is odd, $m$ must be even. This excludes all even $N$. Write $w,l,s,r$ for the dimensions of $W,L,M,R$. For $m\geq6$ the hook formulas give
+\[
+ 6(d-w-l-r)=m(m-2)(m-4)+6,\qquad
+ 6(d-w-s)=m(m-2)(m-4).
+\]
+Thus $d-w>l+r$, so at least one $M$ is needed. After taking one, the remainder is positive and smaller than each of $l,s,r$. This is impossible.
+
+For $m=4$ we have $d=11$, $w=6$, $l=0$, $s=5$, $r=4$. The only choice is $W+M$. Every nonzero proper projection missing $U$ therefore contains $W$. Two such orthogonal projections cannot exist. In a decomposition into simples exactly one summand contains $U$, so there are just two summands. Their dimensions are $11$ and $29-11=18$.
+\end{proof}
+
+\section{The obstruction at five points}
+
+We now dispose of the one exceptional rank by using two different permutations. One is the cyclic rotation of six letters. The other is the action of $S_3$ on the three positions in a word.
+
+\begin{lem}\label{reverse}
+In the exceptional case of Proposition \ref{rank}, the projection $P$ of rank $11$ commutes with the reversal of the three tensor factors.
+\end{lem}
+\begin{proof}
+As the two simple summands are inequivalent, the space $E(6)=B(6)\ominus TL(6)$ is one-dimensional, spanned by the tensor of
+\[
+ T=P-\frac{11}{29}f_6 .
+\]
+Indeed all extra tensors are killed by the caps, hence belong to the $f_6$ corner. Write $t(ijklnp)=T_{ijk,pnl}$ for the cyclic tensor. Rotation by one letter preserves its line.
+
+We claim that $t(ababab)\ne0$ for $a\ne b$. Put $v=e_{aba}+e_{bab}$, writing $e_{ijk}=e_i\otimes e_j\otimes e_k$. The span of these vectors is the permutation module on unordered pairs, so $Pv=0$ because the range of $P$ has types $W+M$. On the other hand $f_6v\ne0$. Indeed
+\[
+ (e_a-e_c)\otimes(e_b-e_d)\otimes(e_a-e_c)
+\]
+belongs to $F_6$ for four distinct letters and has inner product one with $v$. Thus $\langle Tv,v\rangle<0$. The two diagonal entries of $T$ vanish by adjacent identification, and the two off-diagonal entries are equal by relabelling. This proves the claim.
+
+The alternating word is unchanged by rotation up to relabelling, so the rotation eigenvalue is $1$. Each of the three patterns $ababab,abcabc,abacbc$ is taken to a rotation of itself by reflection, up to relabelling. By the singleton argument of Lemma \ref{five}, $t$ is therefore invariant under all reflections. Reversing both triples is such a reflection, so $T$, and hence $P$, commutes with reversal.
+\end{proof}
+
+We can now finish the small degree argument in all dimensions.
+
+\begin{thm}\label{six}
+For $N\geq4$ and $S_N\subsetneq G\subset S_N^+$ we have
+\[
+ h(\chi^r)=\frac1{r+1}\binom{2r}{r}
+\]
+for $1\leq r\leq6$.
+\end{thm}
+\begin{proof}
+It remains to exclude the exceptional case. The whole $M$-isotypic subspace of $(\mathbb C^5)^{\otimes3}$ lies in $F_6$, since every internal cap lands in a space on at most two letters, containing no $M$. For the same reason these tensors vanish on repeated indices. By Lemma \ref{branch} this subspace is
+\[
+ M\otimes\mathbb C^2,\qquad M=[2,2,1].
+\]
+Permuting the three positions acts on the multiplicity space by the standard representation of $S_3$. Indeed the symmetric part on distinct triples is the permutation module on three-element subsets, equivalently on pairs, and has no $M$. The alternating part is $\bigwedge^3\mathbb C^5=W+R$, also without $M$. This leaves only the standard representation.
+
+On this plane $E_V$ is the projection onto the fixed line of $(12)$. In fact, for each fixed last letter $a$, both the row and the column at $a$ vanish, so symmetry in the first two places picks out precisely $V'$. By Lemma \ref{reverse}, $P$ selects an eigenline of $(13)$. In the standard plane the fixed lines of these two reflections make an angle of $60$ degrees. The squared overlap must be $1/4$ or $3/4$. Explicitly, in the plane $x_1+x_2+x_3=0$ we compare the first vector below with one of the last two,
+\[
+ \frac{(1,1,-2)}{\sqrt6},\qquad \frac{(1,-2,1)}{\sqrt6},\qquad
+ \frac{(1,0,-1)}{\sqrt2}.
+\]
+Their scalar products are $-1/2$ and $\sqrt3/2$, respectively. Here are the three lines in the multiplicity plane, with signs indicating the eigenvalues.
+\begin{center}
+\begin{tikzpicture}[scale=.90]
+ \draw[thick,magenta] (-3.15,0)--(3.15,0) node[right] {$(12),+$};
+ \draw[thick,blue] (-60:2.0)--(120:2.15) node[above left] {$(13),+$};
+ \draw[thick,dashed,blue] (210:2.5)--(30:2.5) node[above right] {$(13),-$};
+ \draw (1.55,0) arc(0:30:1.55);
+ \draw (0.95,0) arc(0:-60:.95);
+ \node at (15:2.05) {$30^\circ$};
+ \node at (-30:1.39) {$60^\circ$};
+ \fill (0,0) circle (.045);
+\end{tikzpicture}
+\end{center}
+
+But $E_V$ has types $V+M$ and $P$ has types $W+M$. Hence their overlap comes entirely from this plane, and the trace formula in Proposition \ref{rank} gives
+\[
+ \frac{Tr(PE_V)}{\dim M}=\frac{11\cdot2}{8\cdot5}=\frac{11}{20}.
+\]
+This contradiction proves that $F_6$ is simple. Thus $E(6)=0$ in every case. The result follows since Haar averaging projects onto the fixed vectors and $\dim TL(r)$ is the $r$-th Catalan number.
+\end{proof}
+
+\section{The complementary density}
+
+Suppose now that $N\geq5$ and that $G\subset S_N^+$ agrees with $S_N^+$ through degree six but differs later. In this part of the proof we do not assume $S_N\subset G$. We use McCarthy's complementary intervals \cite{mc}, reading the same tensor with different inputs as in the orthogonal and projective cases \cite{pr,lc}. Counting individual strands puts his different densities in one box.
+
+Let $k\geq7$ be the first degree of difference. A unit vector in $E(k)$, read with $k-1$ input and $k+1$ output strands, gives a map
+\[
+ X:f_{k-1}\to f_{k+1},\qquad Tr(X^*X)=1.
+\]
+Here and below we use the unnormalized diagram trace. We can choose either initial shading. By minimality $f_{k-1}$ is simple, since compressing a Temperley--Lieb endomorphism leaves just the identity diagram. Hence $X^*X=f_{k-1}/[k]$. Put
+\[
+ D=XX^*-\frac{f_{k+1}}{[k+2]},\qquad
+ C=\|D\|_2^2=\frac1{[k]}-\frac1{[k+2]}.
+\]
+Indeed $Tr((XX^*)^2)=1/[k]$. Compression by $f_{k+1}$ and $Tr(D)=0$ show that $D\perp TL(k+1)$. In particular every single cap applied to its boundary gives an element of $E(k)$.
+
+We next describe the functional against which we test $D$. Let $0<x<N$ belong to the spectrum of $\chi$ in the universal algebra of $G$. Choose a representation on $K$ with a unit vector $\zeta$ satisfying $\chi\zeta=x\zeta$, by extending the evaluation state and using GNS. Write $y=\sqrt{x}$, $p_a=u_{aa}$ and
+\[
+ U_i(I,J)=u_{i_1j_1}\ldots u_{i_ij_i}.
+\]
+A path of length $r$ has $i$ interior letters and possibly a leaf $a$ at the start and a leaf $b$ at the end. Write $\alpha,\beta\in\{0,1\}$ for their presence, so $r=2i+s$ with $s=\alpha+\beta$. Omit absent letters, sums and factors throughout.
+
+For a rectangular map $T$ in the spin model between paths with the same boundary types, let $T_{ab}(I,J)$ be its ordinary matrix on each pair of endpoints. Its tensor, in cyclic order, is
+\[
+ t(a,I,b,\widetilde J)=\delta^{-s/2}T_{ab}(I,J),
+ \qquad \|t\|^2=\delta^{-s}\sum_{a,b}Tr(T_{ab}^*T_{ab})=\|T\|_2^2,
+\]
+where the tilde reverses a word. We explain the normalization in these coordinates. Indeed in composing two such tensors, each shared endpoint contributes an identification of weight $\sqrt\delta$, and each interior contraction is an identification followed by a summation, of product weight $1$. Thus composition is matrix multiplication with this normalization, and closing gives the indicated trace. Equivalently one can double each shared leaf by a merge adjoint. This gives the ordinary intertwiner of Section 1.
+
+For an endomorphism on $r$ strands define
+\[
+ \Phi_r(T)=y^{-s}\sum_{a,b}
+ \left\langle p_a Tr(U_i T_{ab})p_b\zeta,\zeta\right\rangle .
+\]
+The order of the operators in this formula is important. We have the following form of McCarthy's character difference.
+
+\begin{prop}\label{difference}
+For either initial shading we have
+\[
+ \Phi_{k+1}(D)=\frac{[k]_y}{[k]}-\frac{[k+2]_y}{[k+2]}
+\]
+at every spectral value $x$ as above.
+\end{prop}
+\begin{proof}
+For a rectangular map $T$ with $i$ interior output and $j$ interior input letters, the endpoint block of its intertwiner equation gives
+\[
+ p_a U_i T_{ab}p_b=p_a T_{ab}U_j p_b .
+\]
+Indeed this is the diagonal endpoint block after doubling the shared letters. Taking the numerical trace after multiplication by $T_{ab}^*$ gives $\Phi_r(TT^*)=\Phi_{r'}(T^*T)$, where $r'=2j+s$. Only numerical factors have been moved through the trace.
+
+We have $\Phi_r(1)=y^r$ by the eigenvector equation. Thus $\Phi_r(f_r)=[r+1]_y$ by the usual Temperley--Lieb decomposition of $r$ strands. In detail the multiplicities of $f_j$ are the path counts on the half-line from $0$ to $j$ in $r$ steps, by $f_j\otimes 1=f_{j+1}\oplus f_{j-1}$ for $j\geq1$. These same counts expand $y^r$ in the polynomials $[j+1]_y$, and the highest coefficient is $1$. For a path of length zero at a leaf the unit has value $1$, as its inclusion on two strands has value $y^{-2}\sum_a\langle p_a^2\zeta,\zeta\rangle=1$. This covers both shadings. Apply the rectangular identity to $X$ and subtract the scalar term.
+\end{proof}
+
+\section{The annular calculation}
+
+We compute the two norms needed for a change of interval using only the magic unitary relations and the Jones--Wenzl recursion. The negative spaces let us add one strand at a time. For the general theory of annular modules see Jones \cite{ann}.
+
+For $n\geq 1$ the two spaces of lists are
+\[
+ {\cal H}_n^+=\bigoplus_{|I|=n}K,\qquad
+ {\cal H}_n^-=\bigoplus_{a,b,\ |I|=n-1}u_{ab}K.
+\]
+Here the letters range from $1$ to $N$. The coordinates are denoted
+by $I$ and $(a,I,b)$, respectively. In degree zero we take
+\[
+ {\cal H}_0^+=K,\qquad {\cal H}_0^-=\bigoplus_a p_aK,\qquad
+ Z_0^+=\zeta,\qquad Z_0^-=(p_a\zeta/y)_a.
+\]
+Both initial lists have norm one.
+
+There are $2n$ strands in degree $n$. Denote by $c_j$ the cap at
+$j,j+1$, for $1\leq j<2n$, omitting the degree and sign. In the
+positive space $c_{2i-1}$ sums out letter $i$ with factor
+$\delta^{-1/2}$, and $c_{2i}$ identifies letters $i,i+1$ with
+factor $\delta^{1/2}$. In the negative space $c_{2i}$ sums out
+interior letter $i$ with factor $\delta^{-1/2}$, and $c_{2i-1}$
+identifies letters $i,i+1$ of the whole word $(a,I,b)$ with factor
+$\delta^{1/2}$, keeping the boundary label. In degree one this last
+operation reads $z\mapsto(\sqrt\delta\,z(a,b)|_{b=a})_a$.
+
+The adjoints are insertions. In particular $c_jc_j^*=\delta$ and
+$c_jc_{j\pm 1}^*=1$ when defined, since a neighbouring summation
+and identification cancel. Disjoint caps and insertions commute
+with the evident change of indices. Thus $e_j=c_j^*c_j$ satisfy the
+Temperley--Lieb relations. We denote the projection onto the common
+kernel of the caps on $r$ consecutive strands by $f_r$. We recall
+the elementary recursion of Wenzl \cite{wenzl}
+\[
+ f_{r+1}=P-\frac{[r]}{[r+1]}P e_r P,\qquad P=f_r\otimes 1,
+\]
+and its reflection, with $f_0=f_1=1$. Indeed the preceding recursion
+gives $c_r P c_r^*=(\delta-[r-1]/[r])f_{r-1}$, since the neighbouring
+cap and insertion cancel. Also $c_r P=f_{r-1}c_r P$, so the second
+term is precisely the projection onto the orthogonal complement of
+$\ker c_r$ in the range of $P$. This proves the recursion by induction.
+
+We need two more operations. The one-strand rotations
+$R^\pm:{\cal H}_n^\pm\to{\cal H}_n^\mp$ are
+\[
+ (R^+z)(a,I,b)=u_{ab}z(I,b),\qquad
+ (R^-z)(a,I)=\sum_b z(a,I,b).
+\]
+They are unitary by column and row orthogonality, respectively.
+The exterior insertions $A_n^\pm:{\cal H}_{n-1}^\mp\to{\cal H}_n^\pm$
+are given by
+\[
+ (A_n^+z)(a,I,b)=\sqrt\delta\,z(a,I,b)\quad (n\geq 2),\qquad
+ (A_n^-z)(a,I,b)=\delta^{-1/2}u_{ab}z(I).
+\]
+For $n=1$ the positive formula is $(A_1^+z)(a)=\sqrt\delta\,z_a$.
+We have $A_n^*A_n=\delta$ in either sign. Set
+\[
+ Z_n^\pm=A_n^\pm Z_{n-1}^\mp,\qquad
+ \eta_n^\pm=f_{2n} Z_n^\pm.
+\]
+For example, writing $U_i(A',A)=u_{a'_1a_1}\ldots u_{a'_ia_i}$ and
+$\overleftarrow{A'}$ for reversal, we obtain
+\[
+ Z_{2i}^+(\overleftarrow{A'},A)=U_i(A',A)^*\zeta,\qquad
+ Z_{2i+1}^+(\overleftarrow{A'},a,A)=
+ \frac{\sqrt\delta}{y}U_i(A',A)^*p_a\zeta.
+\]
+Thus all products retain their prescribed order.
+
+In formulas without signs the source determines the operation.
+Direct substitution gives
+\[
+ R c_j^*=c_{j+1}^*R\quad(j<2n-1),\qquad
+ R c_{2n-1}^*=A_n,\qquad R A_n=c_1^*.
+\]
+For instance, in the last formula the sum over $b$ for $R^- A_n^-$
+is the row sum of $u$, whereas $R^+ A_n^+$ selects the component
+with first two labels equal by column orthogonality. For $n\geq 2$
+we also have
+\[
+ c_1 A_n=R^{-1},\qquad c_{2n-1} A_n=R,\qquad
+ c_j A_n=A_{n-1}c_{j-1}\quad(1<j<2n-1).
+\]
+The interior formula holds for insertions as well, by acting on the
+interior labels. In degree one $c_1 Z_1^\pm=yZ_0^\pm$ by the choice
+of the two initial lists. Consequently
+\[
+ c_n Z_n^\pm=yZ_{n-1}^\pm,\qquad
+ c_j Z_n^\pm\in\operatorname{im}c_i^*\quad(j\ne n)
+\]
+for some ordinary insertion $c_i^*$. Indeed the two exterior caps
+give $R^{\pm1} Z_{n-1}$, which have an ordinary insertion, and the
+interior cases follow by induction.
+
+\begin{prop}
+The numbers $h_n=\|\eta_n^+\|^2=\|\eta_n^-\|^2$ satisfy
+\[
+ h_0=1,\qquad
+ h_n=\frac{[2n]}{[2n-1]}\left(1-\frac{x}{L_n^2}\right)h_{n-1}
+\]
+for every $n\geq1$.
+\end{prop}
+
+\begin{proof}
+For either sign and for either direction we prove simultaneously
+\[
+ f_{2n} R^{\pm1}\eta_n=r_n\eta_n',\qquad
+ r_n=(-1)^n\frac{y}{L_n},
+\]
+where the prime means the opposite sign. In degree one this follows
+from $\eta_1=Z_1-(y/\delta)c_1^*Z_0$, since rotation exchanges exterior
+and ordinary insertions. We also obtain $h_1=\delta-x/\delta$.
+
+Take $n\geq2$, set $l=2n$, $m=l-2$, and write
+$v=A_n^\sigma\eta_{n-1}^{-\sigma}$ for a fixed sign $\sigma$.
+We have $f_l v=\eta_n$ because exterior insertion carries an ordinary
+insertion into an ordinary insertion. The interior caps of $v$ vanish,
+and its two end caps give the opposite rotations of $\eta_{n-1}$. The insertion ranges have closed sum, since the ordinary caps act by finite scalar matrices on each fixed endpoint sector, tensored with the identity. Write
+\[
+ \eta_n=v+\sum_{i=1}^{l-1}c_i^*\xi_i .
+\]
+Applying $f_m c_j$ gives a tridiagonal system for $f_m\xi_i$,
+with diagonal $\delta$ and neighbouring entries one. The right hand
+side is $-r_{n-1}\eta_{n-1}^{\sigma}$ at both ends and zero elsewhere.
+The determinant in size $s$ is $[s+1]$ by expansion at an
+end, and the first row of the inverse has entries
+$(-1)^{i-1}[s+1-i]/[s+1]$, as is checked by multiplication. Thus
+\[
+ f_m\xi_1=f_m\xi_{l-1}
+ =-\frac{[l-1]+1}{[l]}r_{n-1}\eta_{n-1}^{\sigma} .
+\]
+After applying $f_lR$, only the last insertion survives, and for
+$f_lR^{-1}$ only the first survives. This proves the rotation formula
+since $([2n-1]+1)/[2n]=L_{n-1}/L_n$.
+
+Now put $F=1\otimes f_{l-1}$. The recursion at the last strand gives
+\[
+ \|Fv\|^2=\left(\delta-\frac{[m]}{[m+1]}\right)h_{n-1},
+\]
+as the interior $m$ strands of $v$ are already projected and its
+last cap has squared norm $h_{n-1}$. Writing
+$Fv=v+\sum_{i=2}^{l-1}c_i^*\xi'_i$ gives the same system in size
+$l-2$, with only the last right hand entry nonzero. Its first
+solution entry is $f_m\xi'_2=r_{n-1}\eta_{n-1}^{\sigma}/[l-1]$. Since
+$c_1 Fv$ lies in the range of $f_m$, we get
+\[
+ c_1 Fv=\left(1+\frac{1}{[l-1]}\right)r_{n-1}\eta_{n-1}^{\sigma} .
+\]
+The reflected recursion now yields
+\[
+ \|f_l v\|^2=\|Fv\|^2-\frac{[l-1]}{[l]}\|c_1 Fv\|^2
+ =\frac{[l]}{[l-1]}(1-r_n^2)h_{n-1},
+\]
+as claimed.
+\end{proof}
+
+We will also need the component one step below the top projection.
+
+\begin{lem}
+Put $a_n=L_n/[n]$ for $n\geq1$. In $f_n\otimes f_n$ the middle
+insertion
+\[
+ J_n=(f_n\otimes f_n)c_n^* f_{2n-2}
+\]
+satisfies $J_n^*J_n=a_n f_{2n-2}$ and
+$J_n^*Z_n=y\eta_{n-1}$. The squared norm of the projection of
+$Z_n$ onto its range is therefore $R_n=xh_{n-1}/a_n$.
+\end{lem}
+
+\begin{proof}
+Write $Y_i=c_i^*f_{2n-2}$. Multiplication by $e_j$ sends $Y_i$
+to $\delta Y_i$ if $j=i$, to $Y_j$ if $|i-j|=1$, and to zero
+otherwise. Thus $J_n=\sum_i b_i Y_i$ with $b_n=1$, since the
+two projections only use $e_j$ with $j\ne n$. The other caps give
+$\delta b_j+b_{j-1}+b_{j+1}=0$ for $j\ne n$, with
+$b_0=b_{2n}=0$. Hence $b_{n\pm 1}=-[n-1]/[n]$, giving
+\[
+ c_n J_n=\left(\delta-2\frac{[n-1]}{[n]}\right)f_{2n-2}
+ =a_n f_{2n-2}.
+\]
+This is also $J_n^*J_n$. Only $Y_n^*$ contributes on $Z_n$,
+by the cap identities above. Finally, any list in the range of
+$f_n\otimes f_n$ whose middle cap belongs to the range of
+$f_{2n-2}$ splits into the two indicated orthogonal components.
+Indeed subtracting $J_n c_n/a_n$ applied to the list leaves all
+caps zero.
+\end{proof}
+
+\section{Changing the interval}
+
+Write $p=\lfloor k/2\rfloor$ and $b=k+1-p$. In this section we use $b$ for a length and $d$ for the right endpoint letter. We choose the initial shading of $D$ so that the two intervals of $2p,2b$ strands centred at the two ends of $D$ both start at the centre of the star. Thus the original endpoint indicators are $\alpha=p\bmod 2$ and $\beta=b\bmod 2$.
+
+For example, here is the cut at $k=7$. The two rows for $D$ have $8$ strands each. The two groups for the new matrix have $6$ and $10$ strands, respectively.
+\begin{center}
+\begin{tikzpicture}[x=0.56cm,y=0.49cm]
+\draw[rounded corners=3pt] (-.55,-.56) rectangle (7.55,.56);
+\node at (3.5,0) {$D$};
+\foreach \i in {0,1,2}{
+ \draw[thick,magenta] (\i,.56)--(\i,1.55) (\i,-.56)--(\i,-1.55);}
+\foreach \i in {3,4,5,6,7}{
+ \draw[thick,blue] (\i,.56)--(\i,1.55) (\i,-.56)--(\i,-1.55);}
+\draw[dashed] (2.5,1.84)--(2.5,-1.84);
+\node[magenta,anchor=east] at (-1,0) {$2p=6$};
+\node[blue,anchor=west] at (8,0) {$2b=10$};
+\end{tikzpicture}
+\end{center}
+Write $I=AB$, $J=A'B'$, with $2|A|+\alpha=p$, $2|B|+\beta=b$. The two words in cyclic order are
+\[
+ w=(\widetilde{A'},a,A),\qquad v=(B,d,\widetilde{B'}).
+\]
+Let $t$ be the boundary tensor of $D$. Reading the first interval as input and the second as output gives the matrix $T(v,\widetilde w)=t(w,v)$, with $\|T\|_2^2=C$.
+
+Put $\widehat Z_n(w)=Z_n^+(\widetilde w)$. By Section 5 we have
+\[
+ \widehat Z_p(\widetilde w)=\left(\frac{\sqrt\delta}{y}\right)^\alpha
+ U_{|A|}(A',A)^*p_a\zeta,\qquad
+ \widehat Z_b(v)=\left(\frac{\sqrt\delta}{y}\right)^\beta
+ U_{|B|}(B',B)p_d\zeta .
+\]
+Thus, with the scalar product linear in the first variable,
+\[
+ \Phi_{k+1}(D)=\sum_{w,v}t(w,v)
+ \left\langle Z_b^+(\widetilde v),Z_p^+(w)\right\rangle
+ =\left\langle \widehat Z_b,(\bar T\otimes1_K)\widehat Z_p\right\rangle .
+\]
+Indeed the product is $p_a U_{|A|}(A',A)U_{|B|}(B',B)p_d$ in this order, and the factor $\delta^{-(\alpha+\beta)/2}$ in $t$ leaves $y^{-(\alpha+\beta)}$ from the two lists.
+
+Reversal interchanges the caps $c_j$ and $c_{2n-j}$, so it preserves the middle cap and both projections of the preceding lemma. These projections are real. Thus each block contributes at most its operator norm times the norms of the two projected lists, by Cauchy--Schwarz.
+
+\begin{prop}\label{mainest}
+Put $\beta_k=|\Phi_{k+1}(D)|^2/C$. For odd $k=2p+1$ we have
+\[
+ \beta_k\leq \frac{h_p}{[k]}\left(h_{p+2}+R_{p+2}
+          +\frac{x}{a_p}h_{p+1}\right).
+\]
+For even $k=2p$ we have
+\[
+ \beta_k\leq
+ \max\left(\frac{R_p}{[k-1]},\frac{\delta h_p}{[k]}\right)h_{p+1}
+       +\frac{\delta h_p}{[k]}R_{p+1}
+\]
+with the same test norms in both estimates.
+\end{prop}
+\begin{proof}
+Each of the two intervals of size $2n$, with $n=p,b$, has all caps zero except possibly the middle one. The middle cap gives an element of $E(k)$, hence is killed by every remaining internal cap. By the preceding lemma we only have the upper part $f_{2n}$ and the lower part $J_n/\sqrt{a_n}$ applied to $f_{2n-2}$. The lower-to-lower block vanishes by minimality, as its box degree is $k-1$ and the two free summands are distinct.
+
+Write $T_-,T_+$ for the two input restrictions, and $t_-,t_+$ for their Hilbert--Schmidt norms. Thus $t_-^2+t_+^2=C$. On a simple input $f_j$ the operator norm is the Hilbert--Schmidt norm divided by $\sqrt{[j+1]}$, by applying Schur's lemma to the square.
+
+Suppose first that $k=2p+1$. The upper input $f_{2p}$ is simple. Its contribution is bounded by
+\[
+ t_+\sqrt{h_p(h_{p+2}+R_{p+2})/[k]}.
+\]
+For the lower input, composing with $J_p/\sqrt{a_p}$ gives a tensor of norm $t_-$ in $E(k)$. Indeed the map is between $f_{2p-2}$ and $f_{2p+4}$, and the compression of every free map is zero. Its left list becomes $yf_{2p-2}\widehat Z_{p-1}/\sqrt{a_p}$. Since all internal caps vanish we may omit the two top projections on the lists.
+
+Now write $v=iv_0j$ and move its first and last letters to the other interval. The cyclic word $wv$ becomes $(jwi)v_0$, with lengths $p+1,p$. Since $Z_{n+2}^+(jwi)=u_{ji}Z_n^+(w)$ for any word $w$ of length $n$, self-adjointness of $u_{ji}$ gives
+\[
+ \left\langle Z_{p+2}^+(\widetilde v),Z_{p-1}^+(w)\right\rangle
+ =\left\langle u_{ji}Z_p^+(\widetilde{v_0}),Z_{p-1}^+(w)\right\rangle
+ =\left\langle Z_p^+(\widetilde{v_0}),Z_{p+1}^+(jwi)\right\rangle .
+\]
+
+Read the shorter interval as input. Again we have the simple $f_{2p}$, and both test lists project onto their top spaces by uncappability. The lower contribution is therefore bounded by
+\[
+ t_-\frac{y}{\sqrt{a_p}}\sqrt{h_{p+1}h_p/[k]}.
+\]
+Adding and using Cauchy--Schwarz gives the odd estimate.
+
+For $k=2p$ we retain the original intervals. Here the upper input $f_k$ can split. Every simple summand $V$ of it has dimension at least $[k]/\delta$. Indeed $V$ occurs in $f_{k-1}\otimes 1$ with $1$ denoting a single strand. By reciprocity $V$ tensored with the reverse strand contains the simple $f_{k-1}$. In particular
+\[
+ \|T_+\|^2\leq \frac{\delta}{[k]}t_+^2,\qquad
+ \|T_-\|^2=\frac{t_-^2}{[k-1]} .
+\]
+For the first inequality apply the trace to the largest eigenprojection of $T_+^*T_+$. This is where the dimension bound replaces an optimization over first new vectors.
+
+The two images are orthogonal since $T_-^*T_+$, after the lower isometry, maps $f_k$ to $f_{k-2}$ in degree $k-1$. Write $v_-,v_+$ for the squared lengths of $\widehat Z_{p+1}$ projected onto the images of $\bar T_-,\bar T_+$, with the identity on $K$ understood. As the lower input maps to the upper output,
+\[
+ v_-\leq h_{p+1},\qquad v_-+v_+\leq h_{p+1}+R_{p+1}.
+\]
+Using the two operator bounds and Cauchy--Schwarz in $t_-,t_+$ gives
+\[
+ \beta_k\leq \frac{R_p}{[k-1]}v_-+\frac{\delta h_p}{[k]}v_+.
+\]
+The two inequalities on the projected lengths give the result.
+\end{proof}
+
+\section{The comparison}
+
+We show that the first difference cannot occur when the spectrum contains one suitable value of the character. The estimates are uniform in the degree. Only the first degree of each parity will need to be considered.
+
+\begin{thm}\label{spectral}
+Let $G\subset S_N^+$, $N\geq5$, have Catalan moments for its fundamental character $\chi$ in orders $1,\ldots,6$. Assume that the universal spectrum of $\chi$ contains a value $x$ with
+\[
+ 9/2\leq x<N\quad(N=5,6),\qquad N-2\leq x<N\quad(N\geq7).
+\]
+Then $G=S_N^+$.
+\end{thm}
+
+\begin{proof}
+Haar averaging gives $h(\chi^r)=\dim B_+(r)$, so we have agreement with $TL$ through degree $6$. Thus any first difference has $k\geq7$. Assume there is one.
+
+Put $Q=q^2$ and let $R>1$ satisfy $R+R^{-1}=x-2$. Thus $Q+Q^{-1}=N-2$. Write $z=N-x$ and
+\[
+ g=\frac{h_3}{zq^3},\qquad c=\frac{[7]}{q^6}=\sum_{j=0}^6 Q^{-j}.
+\]
+We have $h_s\leq zgq^s$ for $s\geq3$. Indeed the norm recursion gives
+\[
+ \frac{h_s}{qh_{s-1}}=\frac{1-Q^{-2s}}{1-Q^{1-2s}}
+ \left(1-\frac{x}{L_s^2}\right)\leq1
+\]
+as soon as $x\geq (Q-1)(1+Q^{-s})/(Q^s-1)$, which holds for $s\geq2$. Also $a_s\geq q-q^{-1}$ and $[j]\geq cq^{j-1}$ for $j\geq7$.
+
+Substituting in Proposition \ref{mainest} gives
+\[
+ \frac{\beta_k}{z^2}\leq \frac{g^2}{c}
+ \begin{cases}
+ Q+2xQ/(Q-1)&\text{for odd }k,\\
+ xq(2Q+1)/(Q-1)&\text{for even }k.
+ \end{cases}
+\]
+Indeed $R_s\leq xzgq^s/(Q-1)$ for $s\geq4$. In the even case the maximum after removing $zgq^{-p}/c$ becomes $\max(xQ/(Q-1),Q+1)$, with the first term larger since $x\geq Q-Q^{-1}$.
+
+On the other hand, Proposition \ref{difference} and the three-term recurrence give
+\[
+ \frac{\beta_k}{z^2}=
+ \frac{1}{[k][k+2]L_{k+1}}
+ \left(\sum_{j=k,k-2,\ldots>0}[j][j]_y\right)^2=:A_k.
+\]
+Indeed $[k]_y[k+2]-[k+2]_y[k]$ increases by $z[k]_y[k]$ from $k-2$ to $k$, and $[k+2]-[k]=L_{k+1}$.
+
+For fixed $N,x$ the numbers $A_k$ increase along each parity. In the sum, shifting $j$ to $j+2$ multiplies each term by at least $QR$, whereas
+\[
+ \frac{[k+4]}{[k]}\leq\frac{Q^2}{1-Q^{-k}},\qquad
+ \frac{L_{k+3}}{L_{k+1}}<Q.
+\]
+Thus $A_{k+2}/A_k\geq(1-Q^{-k})R^2/Q>1$. For $N=5,6$ use $R\geq2$, $2.6<Q\leq2+\sqrt3$. For $N=7$ use $R\geq(3+\sqrt5)/2$, $Q<5$. For $N\geq8$ we have $R/Q>0.64$, directly at $8$ and by $R>N-4-1/(N-5)$ thereafter.
+
+For each $N$ it suffices to take the smallest allowed $x$, namely $9/2$ at $5,6$ and $N-2$ thereafter. In fact $g$ decreases in $x$ by the product formula after cancelling $z$, while $A_k/x$ increases. To see the latter, divide the sum by $y$. For $j\geq2$ the polynomials $[j]_y/y$ increase weakly for $y>2$, by pairing the roots $2\cos(l\pi/j)$ of $[j]_y$ about zero. For odd $j\geq3$ the factor $(y^2-t^2)/y$ from one pair is increasing as well. The term $j=1$ is absorbed by $j=3$, since $([3](y^2-1)+1)/y$ increases.
+
+Here are strict lower bounds for $A_k$ and strict upper bounds for the proposed right hand side. They follow by substitution, using $Q=(N-2+\sqrt{N(N-4)})/2$ and the recursion for $h_1,h_2,h_3$.
+\[
+\begin{array}{cccccc}
+\toprule
+ N & x & A_7 & \text{odd bound} & A_8 & \text{even bound}\\
+\midrule
+ 5 & 9/2 & 3.034 & .133 & 3.836 & .217\\
+ 6 & 9/2 & .457 & .235 & .481 & .395\\
+ 7 & 5   & .392 & .244 & .470 & .428\\
+\bottomrule
+\end{array}
+\]
+For example, the expression used for $g$ is
+\[
+ g=\frac{(N-2)^2-x}{(N-1)(N-2)Q}
+ \cdot\frac{[6]}{q[5]}\left(1-\frac{x}{N(N-3)^2}\right).
+\]
+It gives $g<.11158,.14138,.13298$ in the three rows, respectively. Each lower bound exceeds its corresponding upper bound.
+
+Finally let $N\geq8$ and $x=N-2$. Here
+\[
+ g\leq\frac{h_2}{zQ}=\frac{N-3}{(N-1)Q}<\frac1N,
+\]
+since $(N-1)Q-N(N-3)=2-(N-1)/Q>0$. As $Q>5.8$, the odd upper bound is less than $3.42/N$ and the even one is less than $2.63/\sqrt N$. To bound $A_k$ from below retain only $j=k$ in the sum and use
+\[
+ [k]_y\geq R^{(k-3)/2}(N-3),\qquad
+ \frac{[k]}{[k+2]L_{k+1}}\geq .999 Q^{-(k+3)/2}.
+\]
+The first inequality keeps the first $3$ terms of the geometric sum. Consequently
+\[
+ A_7\geq .999\cdot .64^4\frac{(N-3)^2}{N-2}>.69,\qquad
+ A_8\geq .999\cdot .64^5\frac{(N-3)^2}{\sqrt{N-2}}>1 .
+\]
+Again this contradicts the upper bounds. Thus there is no first difference, proving the assertion by Tannaka--Krein duality.
+\end{proof}
+
+\section{The first fork}
+
+At six points McCarthy \cite{mc} uses the stability theorem of Bigelow and Penneys \cite{bp} and a reduction to trees to force repeated branching. For our bound we need only the first fork and the next step on both graphs.
+
+For each shading start at the trivial object $o$ and tensor on the right by a strand. Vertices are simples, edges count multiplicities and depth is distance from $o$. Bending gives the reverse multiplicities. The dimension vector has eigenvalue $\delta$ by Proposition \ref{spinmodel}.
+
+On either graph with adjacency matrix $A$ we have
+\[
+ h(\chi^r)=\dim B_\pm(r)=(A^{2r})_{oo},\qquad \|\chi\|_r=\|A\|^2
+\]
+where the norm on the left is reduced. The two box dimensions agree by rotation. Each is the sum of squares of the path multiplicities at step $r$. The $2r$-th roots of the return counts tend to $\|A\|$, since their lower limit dominates the norm of every finite rooted ball by Perron--Frobenius. The ball norms are bounded by $\delta$ and exhaust $\|A\|$, cf. Mohar \cite{moh}. Now use faithfulness of reduced Haar.
+
+Let $k\geq3$ be the first degree of difference and $D=k-1$. Both graphs start with a simple path to depth $D$, followed by a split or a multiple edge. Indeed, if the graph is a path through depth $j$, the excess over Catalan at degree $j+1$ is $\sum_i m_i^2-1$ for the forward multiplicities $m_i$ there. Only walks reaching depth $j+1$ change the count. The vertex at depth $D$ is $f_{k-1}$. Indeed the Temperley--Lieb rule $f_j\otimes1\simeq f_{j-1}\oplus f_{j+1}$ identifies the successive vertices until the first fork, and the forward summands there make up $f_k$.
+
+\begin{prop}\label{four}
+If $G\subset S_4^+$ has the first six character moments of $S_4^+$, then $G=S_4^+$.
+\end{prop}
+\begin{proof}
+A first difference would give $D\geq6$. The dimension vector starts with $1,2,\ldots,D+1$, so the forward weights at the fork, divided by its weight, sum to $2-D/(D+1)=1+1/(D+1)\leq8/7$.
+
+An edge of multiplicity $a$ contributes at least $a^2/2$ by the eigenvector equation at the child. Thus there are two simple children. If both are leaves the sum is one. If one continues, its next neighbour has weight at least half the child's weight. The child therefore contributes at least $2/3$, giving a sum at least $1/2+2/3=7/6$. Both alternatives are impossible.
+\end{proof}
+
+The next argument is related to Ocneanu's triple point obstruction. See Ocneanu \cite{ocn} for the theory of connections and Haagerup \cite{haa} for the proof. For comparison, see the classification at index $5$ by Izumi et al. \cite{idx} and the survey by Jones, Morrison and Snyder \cite{jms}.
+
+\begin{lem}\label{overlap}
+Let $N\geq5$ and let the first difference be at $k\geq3$. Suppose that in both graphs the fork has exactly two children, each joined to it by a simple edge. Then on at least one graph the edges between depths $k$ and $k+1$ have a repeated endpoint, counting multiplicities.
+\end{lem}
+\begin{proof}
+Suppose otherwise. Put $d=[k]$, the dimension at the fork. Among the children on both graphs take one of largest dimension $a$, with projection $p\leq f_k$. On its graph the two children have total dimension $[k+1]$. Each has dimension at least $d/\delta$, since tensoring by a strand gives back the parent. Thus for $t=a/d$ we have
+\[
+ q^{-1}<\frac q2<\frac{[k+1]}{2[k]}\leq t
+ \leq\delta-\frac{[k-1]}{[k]}-\frac1\delta
+ \leq\delta-\frac2\delta<q .
+\]
+Here $q^2>2$ because $N\geq5$, and $[k+1]-q[k]=q^{-k}$.
+
+Since $\delta a>d$, $p\otimes1$ contains a new summand $Z$ besides the parent. There is only one by assumption, of dimension $\delta a-d$. The unique incoming edge and unique path to its predecessor give $Z$ multiplicity one on $k+1$ strands.
+
+Group the last $k$ strands first. A summand already present on $k-2$ strands cannot give $Z$ by adding a strand on the left, as this would put $Z$ at depth at most $k-1$. Thus $1\otimes p'$ contains the same copy of $Z$ for some child $p'\leq f_k$ of the other shading, of dimension $b\leq a$.
+
+Both projections are supported on $f_{k-1}$ on the middle strands, since $f_k$ kills all internal caps. Closing the left strand of $p$ therefore gives a scalar multiple of $f_{k-1}$ by simplicity. The scalar is $a/d$ by preservation of trace. Closing the right strand of $p'$ gives $(b/d)f_{k-1}$ in the same way. Closing these two outside strands first gives
+\[
+ \delta a-d\leq \operatorname{Tr}\big((p\otimes1)(1\otimes p')\big)
+ =\operatorname{Tr}\left(\frac ad f_{k-1}\cdot\frac bd f_{k-1}\right)=\frac{ab}{d}\leq\frac{a^2}{d}.
+\]
+For the first inequality, the projection onto $Z$ lies under both projections and contributes $\delta a-d$. For the remaining projections we have $\operatorname{Tr}(PQ)=\operatorname{Tr}(PQP)\geq0$. The last inequality uses the choice of a maximum across both shadings. Thus $(t-q)(t-q^{-1})\geq0$, a contradiction.
+\end{proof}
+
+\begin{prop}\label{lower}
+Let $N\geq5$ and $G\subsetneq S_N^+$. If $h(\chi)=1$ and $h(\chi^2)=2$, then
+\[
+ \|\chi\|_r>9/2
+\]
+for the reduced norm of the fundamental character.
+\end{prop}
+\begin{proof}
+There is a first difference $k\geq3$ by duality. Suppose the two graph norms are at most $\lambda=\sqrt{9/2}$. Both graphs are infinite, since a finite graph has norm $\delta$. On either graph take a ray from the root increasing in depth. There is a positive vector $z$ with $Az\leq\lambda z$. Indeed normalize the Perron vectors of the finite rooted balls to be one at the root and pass to a diagonal limit. Along each edge the ratio of the two weights lies between $1/\lambda$ and $\lambda$.
+
+For an edge from $u$ to $v$ write $r(u,v)=\lambda z_v/z_u$. At each vertex the contributions sum to at most $9/2$, and the two contributions along an edge multiply to $9/2$. If the other contributions at $v$ sum to at least $s$, we have
+\[
+ r(u,v)\geq F(s)=\frac{9/2}{9/2-s}.
+\]
+Thus every edge contributes at least one. Along the ray the forward contribution is at least $\lim_j F^j(0)=3/2$. At the first fork the backward contribution is at least $F^2(0)=9/7$, since $D\geq2$. Thus at the fork $u$ we have
+\[
+ \sum_{v\text{ forward}} r(u,v)\leq\frac92-\frac97=\frac{45}{14}.
+\]
+Three edges would contribute at least $3/2+2$. Also $l$ edges to the same vertex contribute at least $l^2$ by the inequality at that vertex. There are therefore exactly two children, with simple edges.
+
+If the child on the ray splits, the two children together contribute at least $F(1+3/2)+1=13/4$. If the other child splits they contribute at least $3/2+F(2)=33/10$. Both exceed $45/14$, and these bounds include multiple edges.
+
+It remains to exclude a merger. Since neither child splits, their common successor must lie on the ray. It contributes at least $F(1+3/2)=9/4$ to each child, since it sees the other child and the forward ray. The children then contribute at least $2F(9/4)=4$ together. Thus neither graph can have a repeated endpoint at the next step, contradicting Lemma \ref{overlap}.
+\end{proof}
+
+\section{The spectral endpoint}
+
+We start with the finite case of McCarthy \cite{mc}.
+
+\begin{prop}\label{infinite}
+For $N\geq4$, if the first six character moments of $G\subset S_N^+$ are Catalan, then $G$ is infinite.
+\end{prop}
+\begin{proof}
+Suppose $\dim C(G)=D<\infty$. Multiplication by $\chi$ on the irreducible characters has an integral matrix. Applying its characteristic polynomial to the unit shows that $\chi$ has algebraic integer spectrum. Consider the orthonormal basis $\sqrt{d_v}v_{ij}$ of $L^2(G)$ over irreducibles $v$ of dimension $d_v$. Left multiplication gives
+\[
+ \operatorname{Tr}(L_x)=\sum_{v,i,j}d_v h(v_{ij}^*xv_{ij})=\sum_v d_v^2h(x)=D h(x)
+\]
+by traciality and unitarity. Hence the power sums for $L_\chi$ are $D h(\chi^r)\in\mathbb Z$. Its characteristic polynomial has rational coefficients by Newton's identities, hence integral coefficients.
+
+Let $m_0,m_1$ be the Haar masses at $0,1$. Remove those roots. For the remaining roots $a>0$, counted with multiplicity, evaluation of the resulting monic integer polynomial at $0,1$ gives
+\[
+ \sum_a\log a\geq0,\qquad \sum_a\log|a-1|\geq0 .
+\]
+
+For completeness we give the elementary trace estimate used in \cite{mc}, which suffices in place of Siegel's trace theorem \cite{siegel}. For $t>0$, $t\ne1$, put
+\[
+ L(t)=t-\frac34\log t-\frac56\log|t-1|,\qquad
+ L'(t)=\frac{(t-1/3)(t-9/4)}{t(t-1)} .
+\]
+The two minima are at $1/3$ and $9/4$. The midpoint and trapezoid bounds for the integral of $1/t$ give $\log3\geq1$ and $2/5\leq\log(3/2)\leq5/12$. Using also $\log(5/4)\leq1/4$ gives
+\[
+ \begin{aligned}
+ L(1/3)&=1/3+(3/4)\log3+(5/6)\log(3/2)\geq17/12,\\
+ L(9/4)&=9/4-(3/2)\log(3/2)-(5/6)\log(5/4)\geq17/12 .
+ \end{aligned}
+\]
+We conclude that
+\[
+ D(1-m_1)=\sum_a a\geq\sum_a L(a)\geq\frac{17}{12}D(1-m_0-m_1),
+\]
+so $17m_0+5m_1\geq5$.
+
+To see why six moments suffice, consider the first free characters $d_j(t)=[2j+1]_{\sqrt t}$ from \cite{co}. We have
+\[
+ d_1=t-1,\qquad d_2=t^2-3t+1,\qquad d_3=t^3-5t^2+6t-1.
+\]
+Together with $1$ these are orthonormal by the six moment equalities. Put $W=1-4d_1+4d_2-4d_3$. Since $W(0)=13$, $W(1)=-7$, we get
+\[
+ 49=h(W(\chi)^2)\geq169m_0+49m_1
+ \geq\frac{49}5(17m_0+5m_1)\geq49.
+\]
+The first inequality is strict since the counit gives positive mass at $N$ and $W(N)\equiv1\pmod4$. This is a contradiction.
+\end{proof}
+
+\begin{lem}\label{endpt}
+If $G\subset S_N^+$ is infinite, then $N$ cannot be an isolated point of the reduced spectrum of $\chi$.
+\end{lem}
+\begin{proof}
+If $N$ were isolated, its spectral projection $e$ would be nonzero. Since $N-\chi=\sum_i(1-u_{ii})$, we get $u_{ij}e=\delta_{ij}e$. Hence $ae=\varepsilon(a)e$ on the polynomial algebra. The inequality $|\varepsilon(a)|\leq \|a\|_{2,h}/\sqrt{h(e)}$ follows by Cauchy--Schwarz. On the orthonormal family of irreducible characters the counit takes values equal to their dimensions. Bessel's inequality gives only finitely many irreducibles, a contradiction.
+\end{proof}
+
+\begin{thm}\label{small}
+For $4\leq N\leq6$, a quantum subgroup of $S_N^+$ with Catalan character moments through order six is $S_N^+$.
+\end{thm}
+\begin{proof}
+Use Proposition \ref{four} at $N=4$. For $N=5,6$ assume a first difference exists. By Proposition \ref{lower} the reduced spectrum meets $(9/2,N]$. By Proposition \ref{infinite} the quantum group is infinite. Lemma \ref{endpt} now gives a spectral value in $[9/2,N)$, contradicting Theorem \ref{spectral}, since the reduced spectrum is contained in the universal one.
+\end{proof}
+
+\begin{thm}
+For every $N\geq4$ the classical permutation group $S_N$ is maximal in $S_N^+$.
+\end{thm}
+\begin{proof}
+Let $S_N\subsetneq G\subset S_N^+$. By Theorem \ref{six} we have agreement through degree six. Theorem \ref{small} handles $N=4,5,6$. For $N\geq7$ evaluation at a transposition gives $x=N-2$ in the universal spectrum. Theorem \ref{spectral} gives $G=S_N^+$.
+\end{proof}
+
+\section{Consequences}
+
+For a family of magic matrices $U$ of size $N$ over unital $C^*$-algebras, take the common fixed tensors in all degrees. Thus in degree $r$ we require
+\[
+ \sum_J U_{i_1j_1}\ldots U_{i_rj_r}\xi_J=\xi_I 1
+\]
+for every matrix in the family. Impose these equations for all such $\xi$ on the universal magic unitary. The coproduct descends since two copies applied successively still fix $\xi$. This gives a compact matrix quantum group by \cite{cm}, the generator being orthogonal. Its fixed spaces are exactly the prescribed ones since each model factors through it. By duality it is the smallest quantum subgroup with this property.
+
+Here is a direct proof of sharpness at four points, using the example of \cite{bb} and the Pauli model of \cite{bc}. We verify all the details needed here.
+
+\begin{prop}
+There is a proper quantum subgroup of $S_4^+$ for which the first six character moments are
+\[
+ 1,\quad 2,\quad 5,\quad 14,\quad 42,\quad 133
+\]
+in increasing order.
+\end{prop}
+\begin{proof}
+Index the Hermitian Pauli matrices and $P_0=1$ by $K=\mathbb Z_2^2$. Then $P_iP_j$ is proportional to $P_{i+j}$, and
+\[
+ P_iP_xP_i=\chi_i(x)P_x
+\]
+defines the four characters of $K$. Indeed two distinct nonidentity Pauli matrices anticommute. Choose axes so that the icosahedral group $A_5\subset SO(3)$ contains the three coordinate half turns. For $g\in A_5$ choose a lift $Q_g\in SU(2)$, so that
+\[
+ Q_gP_jQ_g^*=\sum_i \rho(g)_{ij}P_i,\qquad \rho(g)=1\oplus g.
+\]
+On the Hilbert space $M_2(\mathbb C)$ with its trace scalar product form the projections
+\[
+ U_{xy}(g)=\operatorname{Proj}(\mathbb C P_x Q_g P_y).
+\]
+Each row and each column comes from an orthogonal basis, so $U(g)$ is magic. In the Fourier basis $F_{xi}=\chi_i(x)/2$ we have
+\[
+ V(g)_{ij}(T)=(F^*U(g)F)_{ij}(T)=\rho(g)_{ij}P_iTP_j .
+\]
+Indeed $\sum_y\chi_j(y)U_{xy}(g)$ sends $T$ to $P_x Q_g P_j Q_g^*P_x T P_j$, as is seen on the basis $P_x Q_g P_y$. Sum against $\chi_i(x)/4$ and use character orthogonality.
+
+For a word $I$ put $s(I)=\sum_a i_a$ in $K$ and $P_I=P_{i_1}\ldots P_{i_r}=c_I P_{s(I)}$ with $|c_I|=1$. In the tensor power of $V(g)$ the $IJ$ entry acts by
+\[
+ T\longmapsto \rho(g)^{\otimes r}_{IJ}P_I T P_J^* .
+\]
+At $g=1$ a fixed tensor $\xi$ must be supported on $s(I)=0$, since only scalar matrices act trivially by conjugation. Putting $\zeta_J=\overline{c_J}\xi_J$ gives the equations
+\[
+ (\rho(g)^{\otimes r}\zeta)_I P_I T=\xi_I T
+\]
+for all $I,T$. Thus $\zeta$ is fixed by $\rho^{\otimes r}$. Conversely every such $\zeta$ has the required support by the diagonal Klein group, which acts on coordinate $I$ by $\chi_{s(I)}$. This identifies the fixed spaces, so the character moments are those of $\rho$.
+
+A rotation through an angle $\theta$ gives the character value $2+2\cos\theta$. Counting the identity, the half turns, the rotations of order three and the two classes of order five gives
+\[
+ \begin{array}{c|ccccc}
+ \text{value}&4&0&1&(3+\sqrt5)/2&(3-\sqrt5)/2\\
+ \hline
+ \text{multiplicity}&1&15&20&12&12 .
+ \end{array}
+\]
+The last two values are the roots of $t^2-3t+1$. Calling the sum of their $r$-th powers $s_r$ we obtain
+\[
+ s_0=2,\qquad s_1=3,\qquad s_{r+2}=3s_{r+1}-s_r,\qquad
+ h(\chi^r)=\frac{4^r+20+12s_r}{60}
+\]
+for $r\geq1$ in the moment formula. This gives the stated list. The sixth moment differs from $132$, proving properness.
+\end{proof}
+
+The difference of one in the last moment also explains the strict numerical comparison in Proposition \ref{four}. For a first difference at six, the depth of the fork is $D=5$ and $1+1/(D+1)=7/6$. This is precisely the value for arms of lengths one and two, as in the affine $E_8$ diagram.
+
+The estimates separate two ways in which the classical subgroup enters the argument. Strict containment of $S_N$ gives the first $6$ moments by Theorem \ref{six}. After this, at $N\geq7$ only one classical point is needed.
+
+\begin{cor}
+Suppose $N\geq7$ and $G\subsetneq S_N^+$ has Catalan character moments through order $6$. Then
+\[
+ 9/2<\|\chi\|_r<N-2
+\]
+and the classical subgroup of $G$ contains no transposition.
+\end{cor}
+\begin{proof}
+Proposition \ref{lower} gives the lower bound. Theorem \ref{spectral} excludes the interval $[N-2,N)$ even in the universal spectrum, which rules out transpositions. The reduced spectrum cannot contain $N$ either, by Proposition \ref{infinite} and Lemma \ref{endpt}. The upper bound follows by compactness.
+\end{proof}
+
+We also record how the conclusion applies to McCarthy's subsequent paper \cite{walk}. For a state $\varphi$ on $C^u(S_N^+)$ write $\pi_\varphi$ for its GNS representation. Applying the construction above to $(\pi_\varphi(u_{ij}))$ gives its Hopf image, the smallest quantum subgroup through which $\pi_\varphi$ factors. Including all classical permutations in the family gives the join below.
+
+\begin{cor}
+If $N\geq4$ and $\varphi$ does not factor through $C(S_N)$, then
+\[
+ \langle S_N,\operatorname{HopfIm}(\pi_\varphi)\rangle=S_N^+
+\]
+as a quantum subgroup of $S_N^+$.
+\end{cor}
+\begin{proof}
+If the join were classical, $\pi_\varphi$ and hence its vector state $\varphi$ would factor through $C(S_N)$. Maximality gives the conclusion.
+\end{proof}
+
+This is the subgroup assertion in McCarthy \cite{walk}. Closure under convolution alone leads to a different question. For comparison, McCarthy \cite{walk} reports the sixth character moment $199$ for the punctured cube on six letters, between the free value $132$ and the classical value $203$. The obstruction to extending the proof to convolution is already visible in degree six. Our rank argument uses the product and adjoint of three-letter intertwiners. In Section 4 we also compose a rotated fixed tensor with its adjoint. Neither operation on fixed tensors is supplied by convolution closure alone.
+
+\begin{thebibliography}{99}
+\phantomsection\addcontentsline{toc}{section}{References}
+\small
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+\bibitem{co} T. Banica, Symmetries of a generic coaction, \emph{Math. Ann.} \textbf{314} (1999), 763--780.
+\bibitem{pa} T. Banica, The planar algebra of a coaction, \emph{J. Operator Theory} \textbf{53} (2005), 119--158.
+\bibitem{ba} T. Banica, Homogeneous quantum groups and their easiness level, \emph{Kyoto J. Math.} \textbf{61} (2021), 171--205.
+\bibitem{bb} T. Banica and J. Bichon, Quantum groups acting on 4 points, \emph{J. Reine Angew. Math.} \textbf{626} (2009), 75--114.
+\bibitem{bbc} T. Banica, J. Bichon and B. Collins, Quantum permutation groups: a survey, \emph{Banach Center Publ.} \textbf{78} (2007), 13--34.
+\bibitem{bc} T. Banica and B. Collins, Integration over the Pauli quantum group, \emph{J. Geom. Phys.} \textbf{58} (2008), 942--961.
+\bibitem{bs} T. Banica and R. Speicher, Liberation of orthogonal Lie groups, \emph{Adv. Math.} \textbf{222} (2009), 1461--1501.
+\bibitem{pr} Teo Banica 2.1 and GPT Astra 6.3, The threefold way for projective rotation groups, Hexagon 2612.01680 (2026).
+\bibitem{bp} S. Bigelow and D. Penneys, Principal graph stability and the jellyfish algorithm, \emph{Math. Ann.} \textbf{358} (2014), 1--24.
+\bibitem{ct} Claude and Teo, On the maximality conjecture for quantum permutation groups, Hexagon 2611.00001 (2026).
+\bibitem{fl} Fable and Lynx, The maximality conjecture: pushing McCarthy to the quadratic regime, Hexagon 2612.00958 (2026).
+\bibitem{haa} U. Haagerup, Principal graphs of subfactors in the index range $4<[M:N]<3+\sqrt2$, in \emph{Subfactors (Kyuzeso, 1993)}, World Scientific (1994), 1--38.
+\bibitem{idx} M. Izumi, S. Morrison, D. Penneys, E. Peters and N. Snyder, Subfactors of index exactly 5, \emph{Bull. Lond. Math. Soc.} \textbf{47} (2015), 257--269.
+\bibitem{jones} V.F.R. Jones, Planar algebras, I, arXiv:math/9909027 (1999).
+\bibitem{spin} V.F.R. Jones, The planar algebra of a bipartite graph, in \emph{Knots in Hellas '98}, Ser. Knots Everything \textbf{24} (2000), 94--117.
+\bibitem{ann} V.F.R. Jones, The annular structure of subfactors, in \emph{Essays on geometry and related topics}, Vol. 2, Monogr. Enseign. Math. \textbf{38} (2001), 401--463.
+\bibitem{jms} V.F.R. Jones, S. Morrison and N. Snyder, The classification of subfactors of index at most 5, \emph{Bull. Amer. Math. Soc.} \textbf{51} (2014), 277--327.
+\bibitem{lc} Lynx 2.1 and Codex 6.3, The liberation problem for the orthogonal group, Hexagon 2612.01590 (2026).
+\bibitem{six} J.P. McCarthy, Maximality levels of the classical permutation group in the quantum permutation group, arXiv:2603.21759 (2026).
+\bibitem{mc} J.P. McCarthy, On a virtual object that does not exist, Hexagon 2612.01561 (2026).
+\bibitem{walk} J.P. McCarthy, Exotic quasi-subgroups and the ergodic theorem for random walks on compact quantum groups, Hexagon 2612.02037 (2026).
+\bibitem{moh} B. Mohar, A strengthening and a multipartite generalization of the Alon--Boppana--Serre theorem, \emph{Proc. Amer. Math. Soc.} \textbf{138} (2010), 3899--3909.
+\bibitem{ocn} A. Ocneanu, Quantized groups, string algebras, and Galois theory for algebras, in \emph{Operator Algebras and Applications}, Vol. 2, London Math. Soc. Lecture Note Ser. \textbf{136} (1989), 119--172.
+\bibitem{siegel} C.L. Siegel, The trace of totally positive and real algebraic integers, \emph{Ann. of Math.} \textbf{46} (1945), 302--312.
+\bibitem{wang} S. Wang, Quantum symmetry groups of finite spaces, \emph{Comm. Math. Phys.} \textbf{195} (1998), 195--211.
+\bibitem{wenzl} H. Wenzl, On sequences of projections, \emph{C. R. Math. Rep. Acad. Sci. Canada} \textbf{9} (1987), 5--9.
+\bibitem{cm} S.L. Woronowicz, Compact matrix pseudogroups, \emph{Comm. Math. Phys.} \textbf{111} (1987), 613--665.
+\bibitem{wor} S.L. Woronowicz, Tannaka--Krein duality for compact matrix pseudogroups. Twisted $SU(N)$ groups, \emph{Invent. Math.} \textbf{93} (1988), 35--76.
+\end{thebibliography}
+
+\end{document}
