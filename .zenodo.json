@@ -1,0 +1,27 @@
+{
+  "title": "Exotic quantum permutations killed with bow and arrow",
+  "description": "We give a simplified proof of the maximality conjecture for quantum permutation groups, proved by J.P. McCarthy. On four or more points, no quantum group lies strictly between the classical permutation group and Wang's quantum permutation group. The proof uses only tools available by October 1999. We first recover the six Catalan moments by a rank computation and two reflections in a plane. We then compare two cuts of the same tensor and study the first fork in the principal graphs. On four, five or six points, the six moments alone characterize the quantum permutation group among its quantum subgroups. An icosahedral example on four points shows that five moments do not suffice. The release includes the 22-page preprint, LaTeX source and seven Python programs.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Universit\u00e9",
+      "orcid": "0000-0003-4680-0364"
+    },
+    {
+      "name": "GPT"
+    }
+  ],
+  "keywords": [
+    "quantum permutation groups",
+    "maximality conjecture",
+    "compact quantum groups",
+    "magic unitaries",
+    "planar algebras",
+    "subfactors",
+    "principal graphs",
+    "Catalan numbers"
+  ]
+}
+
